@@ -1,35 +1,37 @@
 // ../../../node_modules/@lit/reactive-element/css-tag.js
-var e = globalThis, t = e.ShadowRoot && (e.ShadyCSS === void 0 || e.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, n = Symbol(), r = /* @__PURE__ */ new WeakMap(), i = class {
-	constructor(e, t, r) {
-		if (this._$cssResult$ = !0, r !== n) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
+var ie = globalThis, ae = ie.ShadowRoot && (ie.ShadyCSS === void 0 || ie.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, se = Symbol(), de = /* @__PURE__ */ new WeakMap(), i = class {
+	constructor(e, t, n) {
+		if (this._$cssResult$ = !0, n !== se) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
 		this.cssText = e, this.t = t;
 	}
 	get styleSheet() {
-		let e = this.o, n = this.t;
-		if (t && e === void 0) {
-			let t = n !== void 0 && n.length === 1;
-			t && (e = r.get(n)), e === void 0 && ((this.o = e = new CSSStyleSheet()).replaceSync(this.cssText), t && r.set(n, e));
+		let e = this.o, t = this.t;
+		if (ae && e === void 0) {
+			let n = t !== void 0 && t.length === 1;
+			n && (e = de.get(t)), e === void 0 && ((this.o = e = new CSSStyleSheet()).replaceSync(this.cssText), n && de.set(t, e));
 		}
 		return e;
 	}
 	toString() {
 		return this.cssText;
 	}
-}, a = (e) => new i(typeof e == "string" ? e : e + "", void 0, n), o = (e, ...t) => new i(e.length === 1 ? e[0] : t.reduce((t, n, r) => t + ((e) => {
+}, a = (e) => new i(typeof e == "string" ? e : e + "", void 0, se), o = (e, ...t) => new i(e.length === 1 ? e[0] : t.reduce((t, n, r) => t + ((e) => {
 	if (!0 === e._$cssResult$) return e.cssText;
 	if (typeof e == "number") return e;
 	throw Error("Value passed to 'css' function must be a 'css' function result: " + e + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
-})(n) + e[r + 1], e[0]), e, n), s = (n, r) => {
-	if (t) n.adoptedStyleSheets = r.map((e) => e instanceof CSSStyleSheet ? e : e.styleSheet);
-	else for (let t of r) {
-		let r = document.createElement("style"), i = e.litNonce;
-		i !== void 0 && r.setAttribute("nonce", i), r.textContent = t.cssText, n.appendChild(r);
+})(n) + e[r + 1], e[0]), e, se), s = (e, t) => {
+	if (ae) e.adoptedStyleSheets = t.map((e) => e instanceof CSSStyleSheet ? e : e.styleSheet);
+	else for (let n of t) {
+		let t = document.createElement("style"), r = ie.litNonce;
+		r !== void 0 && t.setAttribute("nonce", r), t.textContent = n.cssText, e.appendChild(t);
 	}
-}, c = t ? (e) => e : (e) => e instanceof CSSStyleSheet ? ((e) => {
+}, c = ae ? (e) => e : (e) => e instanceof CSSStyleSheet ? ((e) => {
 	let t = "";
 	for (let n of e.cssRules) t += n.cssText;
 	return a(t);
-})(e) : e, { is: l, defineProperty: u, getOwnPropertyDescriptor: ee, getOwnPropertyNames: te, getOwnPropertySymbols: ne, getPrototypeOf: re } = Object, ie = globalThis, ae = ie.trustedTypes, oe = ae ? ae.emptyScript : "", se = ie.reactiveElementPolyfillSupport, d = (e, t) => e, ce = {
+})(e) : e, 
+// ../../../node_modules/@lit/reactive-element/reactive-element.js
+{ is: l, defineProperty: u, getOwnPropertyDescriptor: ee, getOwnPropertyNames: te, getOwnPropertySymbols: ne, getPrototypeOf: re } = Object, e = globalThis, t = e.trustedTypes, oe = t ? t.emptyScript : "", n = e.reactiveElementPolyfillSupport, d = (e, t) => e, ce = {
 	toAttribute(e, t) {
 		switch (t) {
 			case Boolean:
@@ -66,7 +68,7 @@ var e = globalThis, t = e.ShadowRoot && (e.ShadyCSS === void 0 || e.ShadyCSS.nat
 	useDefault: !1,
 	hasChanged: le
 };
-Symbol.metadata ??= Symbol("metadata"), ie.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
+Symbol.metadata ??= Symbol("metadata"), e.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
 var f = class extends HTMLElement {
 	static addInitializer(e) {
 		this._$Ei(), (this.l ??= []).push(e);
@@ -251,89 +253,89 @@ var f = class extends HTMLElement {
 	updated(e) {}
 	firstUpdated(e) {}
 };
-f.elementStyles = [], f.shadowRootOptions = { mode: "open" }, f[d("elementProperties")] = /* @__PURE__ */ new Map(), f[d("finalized")] = /* @__PURE__ */ new Map(), se?.({ ReactiveElement: f }), (ie.reactiveElementVersions ??= []).push("2.1.2");
+f.elementStyles = [], f.shadowRootOptions = { mode: "open" }, f[d("elementProperties")] = /* @__PURE__ */ new Map(), f[d("finalized")] = /* @__PURE__ */ new Map(), n?.({ ReactiveElement: f }), (e.reactiveElementVersions ??= []).push("2.1.2");
 // ../../../node_modules/lit-html/lit-html.js
-var de = globalThis, et = (e) => e, tt = de.trustedTypes, nt = tt ? tt.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, rt = "$lit$", p = `lit$${Math.random().toFixed(9).slice(2)}$`, it = "?" + p, at = `<${it}>`, m = document, h = () => m.createComment(""), g = (e) => e === null || typeof e != "object" && typeof e != "function", ot = Array.isArray, st = (e) => ot(e) || typeof e?.[Symbol.iterator] == "function", ct = "[ 	\n\f\r]", _ = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, lt = /-->/g, ut = />/g, v = RegExp(`>|${ct}(?:([^\\s"'>=/]+)(${ct}*=${ct}*(?:[^ 	
-\r"'\`<>=]|("|')|))|$)`, "g"), dt = /'/g, en = /"/g, tn = /^(?:script|style|textarea|title)$/i, y = ((e) => (t, ...n) => ({
+var r = globalThis, et = (e) => e, p = r.trustedTypes, tt = p ? p.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, nt = "$lit$", m = `lit$${Math.random().toFixed(9).slice(2)}$`, rt = "?" + m, it = `<${rt}>`, h = document, g = () => h.createComment(""), _ = (e) => e === null || typeof e != "object" && typeof e != "function", at = Array.isArray, ot = "[ 	\n\f\r]", v = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, st = /-->/g, ct = />/g, y = RegExp(`>|${ot}(?:([^\\s"'>=/]+)(${ot}*=${ot}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`, "g"), lt = /'/g, ut = /"/g, dt = /^(?:script|style|textarea|title)$/i, b = ((e) => (t, ...n) => ({
 	_$litType$: e,
 	strings: t,
 	values: n
-}))(1), b = Symbol.for("lit-noChange"), x = Symbol.for("lit-nothing"), nn = /* @__PURE__ */ new WeakMap(), S = m.createTreeWalker(m, 129);
-function rn(e, t) {
-	if (!ot(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
-	return nt === void 0 ? t : nt.createHTML(t);
+}))(1), x = Symbol.for("lit-noChange"), S = Symbol.for("lit-nothing"), en = /* @__PURE__ */ new WeakMap(), C = h.createTreeWalker(h, 129);
+function tn(e, t) {
+	if (!at(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
+	return tt === void 0 ? t : tt.createHTML(t);
 }
-var an = (e, t) => {
-	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = _;
+var nn = (e, t) => {
+	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = v;
 	for (let t = 0; t < n; t++) {
 		let n = e[t], s, c, l = -1, u = 0;
-		for (; u < n.length && (o.lastIndex = u, (c = o.exec(n)) !== null);) u = o.lastIndex, o === _ ? c[1] === "!--" ? o = lt : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = v) : (tn.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = v) : o = ut : o === v ? c[0] === ">" ? (o = i ?? _, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? v : c[3] === "\"" ? en : dt) : o === en || o === dt ? o = v : o === lt || o === ut ? o = _ : (o = v, i = void 0);
-		let ee = o === v && e[t + 1].startsWith("/>") ? " " : "";
-		a += o === _ ? n + at : l >= 0 ? (r.push(s), n.slice(0, l) + rt + n.slice(l) + p + ee) : n + p + (l === -2 ? t : ee);
+		for (; u < n.length && (o.lastIndex = u, (c = o.exec(n)) !== null);) u = o.lastIndex, o === v ? c[1] === "!--" ? o = st : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = y) : (dt.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = y) : o = ct : o === y ? c[0] === ">" ? (o = i ?? v, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? y : c[3] === "\"" ? ut : lt) : o === ut || o === lt ? o = y : o === st || o === ct ? o = v : (o = y, i = void 0);
+		let ee = o === y && e[t + 1].startsWith("/>") ? " " : "";
+		a += o === v ? n + it : l >= 0 ? (r.push(s), n.slice(0, l) + nt + n.slice(l) + m + ee) : n + m + (l === -2 ? t : ee);
 	}
-	return [rn(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
-}, on = class e {
+	return [tn(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
+}, rn = class e {
 	constructor({ strings: t, _$litType$: n }, r) {
 		let i;
 		this.parts = [];
-		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = an(t, n);
-		if (this.el = e.createElement(l, r), S.currentNode = this.el.content, n === 2 || n === 3) {
+		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = nn(t, n);
+		if (this.el = e.createElement(l, r), C.currentNode = this.el.content, n === 2 || n === 3) {
 			let e = this.el.content.firstChild;
 			e.replaceWith(...e.childNodes);
 		}
-		for (; (i = S.nextNode()) !== null && c.length < s;) {
+		for (; (i = C.nextNode()) !== null && c.length < s;) {
 			if (i.nodeType === 1) {
-				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(rt)) {
-					let t = u[o++], n = i.getAttribute(e).split(p), r = /([.?@])?(.*)/.exec(t);
+				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(nt)) {
+					let t = u[o++], n = i.getAttribute(e).split(m), r = /([.?@])?(.*)/.exec(t);
 					c.push({
 						type: 1,
 						index: a,
 						name: r[2],
 						strings: n,
-						ctor: r[1] === "." ? un : r[1] === "?" ? dn : r[1] === "@" ? er : ln
+						ctor: r[1] === "." ? cn : r[1] === "?" ? ln : r[1] === "@" ? un : sn
 					}), i.removeAttribute(e);
-				} else e.startsWith(p) && (c.push({
+				} else e.startsWith(m) && (c.push({
 					type: 6,
 					index: a
 				}), i.removeAttribute(e));
-				if (tn.test(i.tagName)) {
-					let e = i.textContent.split(p), t = e.length - 1;
+				if (dt.test(i.tagName)) {
+					let e = i.textContent.split(m), t = e.length - 1;
 					if (t > 0) {
-						i.textContent = tt ? tt.emptyScript : "";
-						for (let n = 0; n < t; n++) i.append(e[n], h()), S.nextNode(), c.push({
+						i.textContent = p ? p.emptyScript : "";
+						for (let n = 0; n < t; n++) i.append(e[n], g()), C.nextNode(), c.push({
 							type: 2,
 							index: ++a
 						});
-						i.append(e[t], h());
+						i.append(e[t], g());
 					}
 				}
 			} else if (i.nodeType === 8) {
-				if (i.data === it) c.push({
+				if (i.data === rt) c.push({
 					type: 2,
 					index: a
 				});
 				else {
 					let e = -1;
-					for (; (e = i.data.indexOf(p, e + 1)) !== -1;) c.push({
+					for (; (e = i.data.indexOf(m, e + 1)) !== -1;) c.push({
 						type: 7,
 						index: a
-					}), e += p.length - 1;
+					}), e += m.length - 1;
 				}
 			}
 			a++;
 		}
 	}
 	static createElement(e, t) {
-		let n = m.createElement("template");
+		let n = h.createElement("template");
 		return n.innerHTML = e, n;
 	}
 };
-function C(e, t, n = e, r) {
-	if (t === b) return t;
-	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = g(t) ? void 0 : t._$litDirective$;
-	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e))._$AT(e, n, r), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = C(e, i._$AS(e, t.values), i, r)), t;
+function w(e, t, n = e, r) {
+	if (t === x) return t;
+	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = _(t) ? void 0 : t._$litDirective$;
+	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e))._$AT(e, n, r), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = w(e, i._$AS(e, t.values), i, r)), t;
 }
-var sn = class {
+var an = class {
 	constructor(e, t) {
 		this._$AV = [], this._$AN = void 0, this._$AD = e, this._$AM = t;
 	}
@@ -344,28 +346,28 @@ var sn = class {
 		return this._$AM._$AU;
 	}
 	u(e) {
-		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? m).importNode(t, !0);
-		S.currentNode = r;
-		let i = S.nextNode(), a = 0, o = 0, s = n[0];
+		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? h).importNode(t, !0);
+		C.currentNode = r;
+		let i = C.nextNode(), a = 0, o = 0, s = n[0];
 		for (; s !== void 0;) {
 			if (a === s.index) {
 				let t;
-				s.type === 2 ? t = new cn(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new tr(i, this, e)), this._$AV.push(t), s = n[++o];
+				s.type === 2 ? t = new on(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new dn(i, this, e)), this._$AV.push(t), s = n[++o];
 			}
-			a !== s?.index && (i = S.nextNode(), a++);
+			a !== s?.index && (i = C.nextNode(), a++);
 		}
-		return S.currentNode = m, r;
+		return C.currentNode = h, r;
 	}
 	p(e) {
 		let t = 0;
 		for (let n of this._$AV) n !== void 0 && (n.strings === void 0 ? n._$AI(e[t]) : (n._$AI(e, n, t), t += n.strings.length - 2)), t++;
 	}
-}, cn = class e {
+}, on = class e {
 	get _$AU() {
 		return this._$AM?._$AU ?? this._$Cv;
 	}
 	constructor(e, t, n, r) {
-		this.type = 2, this._$AH = x, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = n, this.options = r, this._$Cv = r?.isConnected ?? !0;
+		this.type = 2, this._$AH = S, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = n, this.options = r, this._$Cv = r?.isConnected ?? !0;
 	}
 	get parentNode() {
 		let e = this._$AA.parentNode, t = this._$AM;
@@ -378,7 +380,7 @@ var sn = class {
 		return this._$AB;
 	}
 	_$AI(e, t = this) {
-		e = C(this, e, t), g(e) ? e === x || e == null || e === "" ? (this._$AH !== x && this._$AR(), this._$AH = x) : e !== this._$AH && e !== b && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? st(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
+		e = w(this, e, t), _(e) ? e === S || e == null || e === "" ? (this._$AH !== S && this._$AR(), this._$AH = S) : e !== this._$AH && e !== x && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? ((e) => at(e) || typeof e?.[Symbol.iterator] == "function")(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
 	}
 	O(e) {
 		return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -387,24 +389,24 @@ var sn = class {
 		this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
 	}
 	_(e) {
-		this._$AH !== x && g(this._$AH) ? this._$AA.nextSibling.data = e : this.T(m.createTextNode(e)), this._$AH = e;
+		this._$AH !== S && _(this._$AH) ? this._$AA.nextSibling.data = e : this.T(h.createTextNode(e)), this._$AH = e;
 	}
 	$(e) {
-		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = on.createElement(rn(n.h, n.h[0]), this.options)), n);
+		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = rn.createElement(tn(n.h, n.h[0]), this.options)), n);
 		if (this._$AH?._$AD === r) this._$AH.p(t);
 		else {
-			let e = new sn(r, this), n = e.u(this.options);
+			let e = new an(r, this), n = e.u(this.options);
 			e.p(t), this.T(n), this._$AH = e;
 		}
 	}
 	_$AC(e) {
-		let t = nn.get(e.strings);
-		return t === void 0 && nn.set(e.strings, t = new on(e)), t;
+		let t = en.get(e.strings);
+		return t === void 0 && en.set(e.strings, t = new rn(e)), t;
 	}
 	k(t) {
-		ot(this._$AH) || (this._$AH = [], this._$AR());
+		at(this._$AH) || (this._$AH = [], this._$AR());
 		let n = this._$AH, r, i = 0;
-		for (let a of t) i === n.length ? n.push(r = new e(this.O(h()), this.O(h()), this, this.options)) : r = n[i], r._$AI(a), i++;
+		for (let a of t) i === n.length ? n.push(r = new e(this.O(g()), this.O(g()), this, this.options)) : r = n[i], r._$AI(a), i++;
 		i < n.length && (this._$AR(r && r._$AB.nextSibling, i), n.length = i);
 	}
 	_$AR(e = this._$AA.nextSibling, t) {
@@ -416,7 +418,7 @@ var sn = class {
 	setConnected(e) {
 		this._$AM === void 0 && (this._$Cv = e, this._$AP?.(e));
 	}
-}, ln = class {
+}, sn = class {
 	get tagName() {
 		return this.element.tagName;
 	}
@@ -424,47 +426,47 @@ var sn = class {
 		return this._$AM._$AU;
 	}
 	constructor(e, t, n, r, i) {
-		this.type = 1, this._$AH = x, this._$AN = void 0, this.element = e, this.name = t, this._$AM = r, this.options = i, n.length > 2 || n[0] !== "" || n[1] !== "" ? (this._$AH = Array(n.length - 1).fill(/* @__PURE__ */ new String()), this.strings = n) : this._$AH = x;
+		this.type = 1, this._$AH = S, this._$AN = void 0, this.element = e, this.name = t, this._$AM = r, this.options = i, n.length > 2 || n[0] !== "" || n[1] !== "" ? (this._$AH = Array(n.length - 1).fill(/* @__PURE__ */ new String()), this.strings = n) : this._$AH = S;
 	}
 	_$AI(e, t = this, n, r) {
 		let i = this.strings, a = !1;
-		if (i === void 0) e = C(this, e, t, 0), (a = !g(e) || e !== this._$AH && e !== b) && (this._$AH = e);
+		if (i === void 0) e = w(this, e, t, 0), (a = !_(e) || e !== this._$AH && e !== x) && (this._$AH = e);
 		else {
 			let r = e, o, s;
-			for (e = i[0], o = 0; o < i.length - 1; o++) (s = C(this, r[n + o], t, o)) === b && (s = this._$AH[o]), a ||= !g(s) || s !== this._$AH[o], s === x ? e = x : e !== x && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
+			for (e = i[0], o = 0; o < i.length - 1; o++) (s = w(this, r[n + o], t, o)) === x && (s = this._$AH[o]), a ||= !_(s) || s !== this._$AH[o], s === S ? e = S : e !== S && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
 		}
 		a && !r && this.j(e);
 	}
 	j(e) {
-		e === x ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
+		e === S ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
 	}
-}, un = class extends ln {
+}, cn = class extends sn {
 	constructor() {
 		super(...arguments), this.type = 3;
 	}
 	j(e) {
-		this.element[this.name] = e === x ? void 0 : e;
+		this.element[this.name] = e === S ? void 0 : e;
 	}
-}, dn = class extends ln {
+}, ln = class extends sn {
 	constructor() {
 		super(...arguments), this.type = 4;
 	}
 	j(e) {
-		this.element.toggleAttribute(this.name, !!e && e !== x);
+		this.element.toggleAttribute(this.name, !!e && e !== S);
 	}
-}, er = class extends ln {
+}, un = class extends sn {
 	constructor(e, t, n, r, i) {
 		super(e, t, n, r, i), this.type = 5;
 	}
 	_$AI(e, t = this) {
-		if ((e = C(this, e, t, 0) ?? x) === b) return;
-		let n = this._$AH, r = e === x && n !== x || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, i = e !== x && (n === x || r);
+		if ((e = w(this, e, t, 0) ?? S) === x) return;
+		let n = this._$AH, r = e === S && n !== S || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, i = e !== S && (n === S || r);
 		r && this.element.removeEventListener(this.name, this, n), i && this.element.addEventListener(this.name, this, e), this._$AH = e;
 	}
 	handleEvent(e) {
 		typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, e) : this._$AH.handleEvent(e);
 	}
-}, tr = class {
+}, dn = class {
 	constructor(e, t, n) {
 		this.element = e, this.type = 6, this._$AN = void 0, this._$AM = t, this.options = n;
 	}
@@ -472,18 +474,20 @@ var sn = class {
 		return this._$AM._$AU;
 	}
 	_$AI(e) {
-		C(this, e);
+		w(this, e);
 	}
 };
-(0, de.litHtmlPolyfillSupport)?.(on, cn), (de.litHtmlVersions ??= []).push("3.3.3");
-var nr = (e, t, n) => {
+(0, r.litHtmlPolyfillSupport)?.(rn, on), (r.litHtmlVersions ??= []).push("3.3.3");
+var er = (e, t, n) => {
 	let r = n?.renderBefore ?? t, i = r._$litPart$;
 	if (i === void 0) {
 		let e = n?.renderBefore ?? null;
-		r._$litPart$ = i = new cn(t.insertBefore(h(), e), e, void 0, n ?? {});
+		r._$litPart$ = i = new on(t.insertBefore(g(), e), e, void 0, n ?? {});
 	}
 	return i._$AI(e), i;
-}, rr = globalThis, w = class extends f {
+}, 
+// ../../../node_modules/lit-element/lit-element.js
+tr = globalThis, T = class extends f {
 	constructor() {
 		super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
 	}
@@ -493,7 +497,7 @@ var nr = (e, t, n) => {
 	}
 	update(e) {
 		let t = this.render();
-		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = nr(t, this.renderRoot, this.renderOptions);
+		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = er(t, this.renderRoot, this.renderOptions);
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -502,22 +506,24 @@ var nr = (e, t, n) => {
 		super.disconnectedCallback(), this._$Do?.setConnected(!1);
 	}
 	render() {
-		return b;
+		return x;
 	}
 };
-w._$litElement$ = !0, w.finalized = !0, rr.litElementHydrateSupport?.({ LitElement: w }), (0, rr.litElementPolyfillSupport)?.({ LitElement: w }), (rr.litElementVersions ??= []).push("4.2.2");
+T._$litElement$ = !0, T.finalized = !0, tr.litElementHydrateSupport?.({ LitElement: T }), (0, tr.litElementPolyfillSupport)?.({ LitElement: T }), (tr.litElementVersions ??= []).push("4.2.2");
 // ../../../node_modules/@lit/reactive-element/decorators/custom-element.js
-var ir = (e) => (t, n) => {
+var nr = (e) => (t, n) => {
 	n === void 0 ? customElements.define(e, t) : n.addInitializer(() => {
 		customElements.define(e, t);
 	});
-}, ar = {
+}, 
+// ../../../node_modules/@lit/reactive-element/decorators/property.js
+rr = {
 	attribute: !0,
 	type: String,
 	converter: ce,
 	reflect: !1,
 	hasChanged: le
-}, or = (e = ar, t, n) => {
+}, ir = (e = rr, t, n) => {
 	let { kind: r, metadata: i } = n, a = globalThis.litPropertyMetadata.get(i);
 	if (a === void 0 && globalThis.litPropertyMetadata.set(i, a = /* @__PURE__ */ new Map()), r === "setter" && ((e = Object.create(e)).wrapped = !0), a.set(n.name, e), r === "accessor") {
 		let { name: r } = n;
@@ -540,34 +546,34 @@ var ir = (e) => (t, n) => {
 	}
 	throw Error("Unsupported decorator location: " + r);
 };
-function sr(e) {
-	return (t, n) => typeof n == "object" ? or(e, t, n) : ((e, t, n) => {
+function ar(e) {
+	return (t, n) => typeof n == "object" ? ir(e, t, n) : ((e, t, n) => {
 		let r = t.hasOwnProperty(n);
 		return t.constructor.createProperty(n, e), r ? Object.getOwnPropertyDescriptor(t, n) : void 0;
 	})(e, t, n);
 }
 // ../../../node_modules/@lit/reactive-element/decorators/state.js
-function cr(e) {
-	return sr({
+function or(e) {
+	return ar({
 		...e,
 		state: !0,
 		attribute: !1
 	});
 }
 // src/cards.ts
-var lr = /* @__PURE__ */ new Set(["select-options", "toggle"]), T = (e, t, n) => {
+var sr = /* @__PURE__ */ new Set(["select-options", "toggle"]), E = (e, t, n) => {
 	let r = {
 		type: "tile",
 		entity: e,
 		name: n ?? [{ type: "entity" }]
 	};
-	return t && (r.features = t), t?.some(({ type: e }) => lr.has(e)) && (r.state_content = "last_updated"), r;
-}, ur = (e) => {
+	return t && (r.features = t), t?.some(({ type: e }) => sr.has(e)) && (r.state_content = "last_updated"), r;
+}, cr = (e) => {
 	switch (e) {
 		case "bar": return [{ type: "bar-gauge" }];
 		case "trend": return [{ type: "trend-graph" }];
 	}
-}, E = (e, t, n) => {
+}, D = (e, t, n) => {
 	let r = {
 		type: "heading",
 		heading: e
@@ -576,14 +582,14 @@ var lr = /* @__PURE__ */ new Set(["select-options", "toggle"]), T = (e, t, n) =>
 		action: "navigate",
 		navigation_path: n
 	}), r;
-}, dr = (e, t, n) => {
+}, lr = (e, t, n) => {
 	let r = {
 		type: "history-graph",
 		hours_to_show: t,
 		entities: e
 	};
 	return n && (r.title = n), r;
-}, ei = (e, t, n) => {
+}, ur = (e, t, n) => {
 	let r = e.single.get("version");
 	return !e.webClientUrl || !r ? [] : [{
 		type: "entity",
@@ -597,7 +603,7 @@ var lr = /* @__PURE__ */ new Set(["select-options", "toggle"]), T = (e, t, n) =>
 			url_path: `${e.webClientUrl}/${t === "overview" ? "" : t}`
 		}
 	}];
-}, ti = [
+}, dr = [
 	["update", "Update"],
 	["version", "Version"],
 	["os", "OS"],
@@ -605,16 +611,7 @@ var lr = /* @__PURE__ */ new Set(["select-options", "toggle"]), T = (e, t, n) =>
 	["boot_time", "Booted"],
 	["pending_reboot", "Pending reboot"],
 	["displays_connected", "Displays"]
-], ni = (e) => ti.flatMap(([t, n]) => {
-	let r = e.single.get(t);
-	return r ? [{
-		type: "entity",
-		entity: r,
-		name: n,
-		show_name: !0,
-		show_state: !0
-	}] : [];
-}), ri = "command_", ii = /* @__PURE__ */ new Map([
+], ei = "command_", ti = /* @__PURE__ */ new Map([
 	["disk_device_read_rate", "2026.11"],
 	["disk_device_write_rate", "2026.11"],
 	["disk_read_rate", "2026.11"],
@@ -661,32 +658,34 @@ var lr = /* @__PURE__ */ new Set(["select-options", "toggle"]), T = (e, t, n) =>
 	["keep_awake", "2026.12"],
 	["power_profile", "2026.12"],
 	["notification", "2026.12"],
-	[ri, "2026.12"]
-]), ai = (e, t) => ii.get(e ?? (t.startsWith("command_") ? "command_" : t)), oi = (e) => {
+	[ei, "2026.12"]
+]), ni = (e, t) => ti.get(e ?? (t.startsWith("command_") ? "command_" : t)), ri = (e) => {
 	let [t = 0, n = 0] = e.split(".").map((e) => Number.parseInt(e, 10));
 	return t * 100 + n;
-}, si = (e, t) => oi(e) >= oi(t), ci = (e) => e.reduce((e, t) => e === void 0 || t === void 0 ? void 0 : oi(t) < oi(e) ? t : e, e[0]), D = (e, ...t) => [e, ci(t.map((e) => ii.get(e)))], li = new Map([
-	D("audio", "audio"),
-	D("audio-outputs", "audio", "audio_output"),
-	D("audio-inputs", "audio_input", "audio_input_mute", "audio_input_volume"),
-	D("device-batteries", "battery_info", "battery_info_state"),
-	D("disk-activity", "disk_read_rate", "disk_write_rate", "disk_device_read_rate", "disk_device_write_rate"),
-	D("network", "network_download_rate", "network_upload_rate"),
-	D("network-activity", "network_download_rate", "network_upload_rate"),
-	D("interface", "network_interface_download_rate", "network_interface_upload_rate", "network_interface_ssid", "network_interface_signal_strength", "network_interface_link_rate"),
-	D("desktop", "locked", "idle_time"),
-	D("power-commands", "power_lock", "power_logout", "power_sleep", "power_hibernate", "power_restart", "power_shutdown"),
-	D("saved-commands", ri),
-	D("notifications", "notification"),
-	D("power", "power_profile", "keep_awake")
-]), ui = (e, ...t) => [e, ci(t.map((e) => li.get(e)))], di = new Map([
-	ui("audio", "audio-outputs", "audio-inputs"),
-	ui("desktop", "desktop"),
-	ui("networks", "network-activity", "interface")
-]), O = (e, t) => ({
+}, ii = (e, t) => ri(e) >= ri(t), ai = (e) => e.reduce((e, t) => e === void 0 || t === void 0 ? void 0 : ri(t) < ri(e) ? t : e, e[0]), O = (e, ...t) => [e, ai(t.map((e) => ti.get(e)))], oi = new Map([
+	O("audio", "audio"),
+	O("audio-outputs", "audio", "audio_output"),
+	O("audio-inputs", "audio_input", "audio_input_mute", "audio_input_volume"),
+	O("device-batteries", "battery_info", "battery_info_state"),
+	O("disk-activity", "disk_read_rate", "disk_write_rate", "disk_device_read_rate", "disk_device_write_rate"),
+	O("network", "network_download_rate", "network_upload_rate"),
+	O("network-activity", "network_download_rate", "network_upload_rate"),
+	O("interface", "network_interface_download_rate", "network_interface_upload_rate", "network_interface_ssid", "network_interface_signal_strength", "network_interface_link_rate"),
+	O("desktop", "locked", "idle_time"),
+	O("power-commands", "power_lock", "power_logout", "power_sleep", "power_hibernate", "power_restart", "power_shutdown"),
+	O("saved-commands", ei),
+	O("notifications", "notification"),
+	O("power", "power_profile", "keep_awake")
+]), si = (e, ...t) => [e, ai(t.map((e) => oi.get(e)))], ci = new Map([
+	si("audio", "audio-outputs", "audio-inputs"),
+	si("desktop", "desktop"),
+	si("networks", "network-activity", "interface")
+]), 
+// src/sections.ts
+k = (e, t) => ({
 	cards: e,
 	columnSpan: t
-}), ea = (e, t) => {
+}), li = (e, t) => {
 	let n = e.filter((e) => e !== void 0);
 	if (n.every((e) => e.type === "heading")) return;
 	let r = {
@@ -710,15 +709,15 @@ var lr = /* @__PURE__ */ new Set(["select-options", "toggle"]), T = (e, t, n) =>
 		})];
 	}
 	return r;
-}, ta = (e) => {
-	let t = Math.max(0, ...e.map(({ columnSpan: e }) => e ?? 0)) || void 0, n = e.flatMap(({ cards: e }) => ea(e, t)?.cards ?? []);
+}, ui = (e) => {
+	let t = Math.max(0, ...e.map(({ columnSpan: e }) => e ?? 0)) || void 0, n = e.flatMap(({ cards: e }) => li(e, t)?.cards ?? []);
 	if (n.length === 0) return;
 	let r = {
 		type: "grid",
 		cards: n
 	};
 	return t && (r.column_span = t), r;
-}, k = ({ single: e }, ...t) => t.flatMap((t) => e.get(t) ?? []), A = (e, ...t) => t.flatMap((t) => e?.fields.get(t) ?? []), j = ({ items: e }, t, n) => [...e[t].values()].flatMap((e) => A(e, n)), M = (e, t, n) => e.length > 0 ? dr(e, t, n) : void 0, na = (e) => e ? T(e) : void 0, N = (e, t) => e ? T(e, t) : void 0, ra = {
+}, A = ({ single: e }, ...t) => t.flatMap((t) => e.get(t) ?? []), j = (e, ...t) => t.flatMap((t) => e?.fields.get(t) ?? []), M = ({ items: e }, t, n) => [...e[t].values()].flatMap((e) => j(e, n)), N = (e, t, n) => e.length > 0 ? lr(e, t, n) : void 0, di = (e) => e ? E(e) : void 0, P = (e, t) => e ? E(e, t) : void 0, ea = {
 	source: { type: "media-player-source" },
 	playback: {
 		type: "media-player-playback",
@@ -733,103 +732,103 @@ var lr = /* @__PURE__ */ new Set(["select-options", "toggle"]), T = (e, t, n) =>
 	},
 	volume_buttons: { type: "media-player-volume-buttons" },
 	volume_slider: { type: "media-player-volume-slider" }
-}, ia = (e) => e.map((e) => ra[e]), aa = (e, t) => ({
-	...T(e, ia(t)),
+}, ta = (e) => e.map((e) => ea[e]), na = (e, t) => ({
+	...E(e, ta(t)),
 	features_position: "inline"
-}), P = (e, t, n, r) => n.flatMap((n) => {
+}), F = (e, t, n, r) => n.flatMap((n) => {
 	let i = e?.fields.get(n);
 	if (!i) return [];
 	let a = e?.labels.get(n), o = a?.startsWith(t) ? a.slice(t.length).trim() : "";
-	return [T(i, r, o ? `${o.charAt(0).toUpperCase()}${o.slice(1)}` : void 0)];
-}), oa = {
-	storage: ({ entities: e, link: t }) => O([E("Storage", "mdi:harddisk", t), ...j(e, "mount", "space_used").map((e) => T(e))]),
-	audio: ({ entities: e, audioFeatures: t, link: n }) => O([E("Audio", "mdi:volume-high", n), ...k(e, "audio").map((e) => aa(e, t))]),
-	"now-playing": ({ entities: e, mediaFeatures: t, link: n }) => O([E("Now playing", "mdi:play-circle-outline", n), ...k(e, "media").map((e) => aa(e, t))]),
-	"audio-outputs": ({ entities: e, audioFeatures: t }) => O([
-		E("Outputs", "mdi:speaker"),
-		...k(e, "audio").map((e) => aa(e, t)),
-		...j(e, "audio_output", "audio_output").map((e) => T(e, ia(t.filter((e) => e !== "source"))))
+	return [E(i, r, o ? `${o.charAt(0).toUpperCase()}${o.slice(1)}` : void 0)];
+}), ra = {
+	storage: ({ entities: e, link: t }) => k([D("Storage", "mdi:harddisk", t), ...M(e, "mount", "space_used").map((e) => E(e))]),
+	audio: ({ entities: e, audioFeatures: t, link: n }) => k([D("Audio", "mdi:volume-high", n), ...A(e, "audio").map((e) => na(e, t))]),
+	"now-playing": ({ entities: e, mediaFeatures: t, link: n }) => k([D("Now playing", "mdi:play-circle-outline", n), ...A(e, "media").map((e) => na(e, t))]),
+	"audio-outputs": ({ entities: e, audioFeatures: t }) => k([
+		D("Outputs", "mdi:speaker"),
+		...A(e, "audio").map((e) => na(e, t)),
+		...M(e, "audio_output", "audio_output").map((e) => E(e, ta(t.filter((e) => e !== "source"))))
 	]),
-	"audio-inputs": ({ entities: e, inputSource: t }) => O([
-		E("Inputs", "mdi:microphone"),
-		...k(e, "audio_input").map((e) => T(e, t ? [{ type: "select-options" }] : [])),
-		...[...e.items.audio_input.values()].flatMap((e) => [...A(e, "volume").map((e) => T(e, [{
+	"audio-inputs": ({ entities: e, inputSource: t }) => k([
+		D("Inputs", "mdi:microphone"),
+		...A(e, "audio_input").map((e) => E(e, t ? [{ type: "select-options" }] : [])),
+		...[...e.items.audio_input.values()].flatMap((e) => [...j(e, "volume").map((e) => E(e, [{
 			type: "numeric-input",
 			style: "slider"
-		}])), ...A(e, "mute").map((e) => T(e))])
+		}])), ...j(e, "mute").map((e) => E(e))])
 	]),
-	"overview-load": ({ entities: e, hours: t, link: n }) => O([E("CPU and memory", "mdi:cpu-64-bit", n), M(k(e, "processes_load", "memory_used_percentage"), t)]),
+	"overview-load": ({ entities: e, hours: t, link: n }) => k([D("CPU and memory", "mdi:cpu-64-bit", n), N(A(e, "processes_load", "memory_used_percentage"), t)]),
 	"overview-power": ({ entities: e, hours: t, link: n }) => {
-		let r = k(e, "power_usage", "cpu_power_package");
-		return O([
-			E("Power", "mdi:flash", n),
-			...r.map((e) => T(e)),
-			M(r, t)
+		let r = A(e, "power_usage", "cpu_power_package");
+		return k([
+			D("Power", "mdi:flash", n),
+			...r.map((e) => E(e)),
+			N(r, t)
 		]);
 	},
 	"overview-temperatures": ({ entities: e, hours: t, link: n }) => {
-		let r = [...k(e, "cpu_temperature"), ...j(e, "gpu", "temperature")];
-		return O([
-			E("Temperatures", "mdi:thermometer", n),
-			...r.map((e) => T(e)),
-			M(r, t)
+		let r = [...A(e, "cpu_temperature"), ...M(e, "gpu", "temperature")];
+		return k([
+			D("Temperatures", "mdi:thermometer", n),
+			...r.map((e) => E(e)),
+			N(r, t)
 		]);
 	},
-	battery: ({ entities: e, percentage: t }) => O([
-		E("Battery", "mdi:battery"),
-		N(e.single.get("battery"), t),
-		...k(e, "battery_state", "battery_time_remaining", "battery_is_charging", "ac_connected", "battery_power", "battery_voltage").map((e) => T(e))
+	battery: ({ entities: e, percentage: t }) => k([
+		D("Battery", "mdi:battery"),
+		P(e.single.get("battery"), t),
+		...A(e, "battery_state", "battery_time_remaining", "battery_is_charging", "ac_connected", "battery_power", "battery_voltage").map((e) => E(e))
 	]),
-	"device-batteries": ({ entities: e, percentage: t }) => O([E("Devices", "mdi:battery-bluetooth"), ...[...e.items.battery.values()].flatMap((e) => [...A(e, "battery_info").map((e) => T(e, t)), ...A(e, "state").map((e) => T(e))])]),
-	cpu: ({ entities: e, percentage: t }) => O([
-		E("Usage", "mdi:cpu-64-bit"),
-		N(e.single.get("processes_load"), t),
-		...k(e, "cpu_speed", "cpu_power_package", "load_average", "cpu_temperature", "cpu_voltage").map((e) => T(e))
+	"device-batteries": ({ entities: e, percentage: t }) => k([D("Devices", "mdi:battery-bluetooth"), ...[...e.items.battery.values()].flatMap((e) => [...j(e, "battery_info").map((e) => E(e, t)), ...j(e, "state").map((e) => E(e))])]),
+	cpu: ({ entities: e, percentage: t }) => k([
+		D("Usage", "mdi:cpu-64-bit"),
+		P(e.single.get("processes_load"), t),
+		...A(e, "cpu_speed", "cpu_power_package", "load_average", "cpu_temperature", "cpu_voltage").map((e) => E(e))
 	]),
-	"cpu-history": ({ entities: e, hours: t }) => O([
-		E("Usage over time"),
-		M(k(e, "processes_load"), t, "Usage"),
-		M(k(e, "cpu_speed"), t, "Frequency"),
-		M(k(e, "cpu_power_package"), t, "Power"),
-		M(k(e, "load_average", "load_average_5", "load_average_15"), t, "Load average"),
-		M(k(e, "cpu_temperature"), t, "Temperature")
+	"cpu-history": ({ entities: e, hours: t }) => k([
+		D("Usage over time"),
+		N(A(e, "processes_load"), t, "Usage"),
+		N(A(e, "cpu_speed"), t, "Frequency"),
+		N(A(e, "cpu_power_package"), t, "Power"),
+		N(A(e, "load_average", "load_average_5", "load_average_15"), t, "Load average"),
+		N(A(e, "cpu_temperature"), t, "Temperature")
 	], 2),
-	"cpu-cores": ({ entities: e }) => O([
-		E("Cores"),
-		...j(e, "core", "processes_load_cpu").map((e) => T(e)),
-		...j(e, "core", "cpu_power_core").map((e) => T(e))
+	"cpu-cores": ({ entities: e }) => k([
+		D("Cores"),
+		...M(e, "core", "processes_load_cpu").map((e) => E(e)),
+		...M(e, "core", "cpu_power_core").map((e) => E(e))
 	]),
-	memory: ({ entities: e, percentage: t }) => O([
-		E("In use", "mdi:memory"),
-		N(e.single.get("memory_used_percentage"), t),
-		...k(e, "memory_free", "memory_used").map((e) => T(e)),
-		N(e.single.get("swap_used_percentage"), t),
-		na(e.single.get("swap_used"))
+	memory: ({ entities: e, percentage: t }) => k([
+		D("In use", "mdi:memory"),
+		P(e.single.get("memory_used_percentage"), t),
+		...A(e, "memory_free", "memory_used").map((e) => E(e)),
+		P(e.single.get("swap_used_percentage"), t),
+		di(e.single.get("swap_used"))
 	]),
-	"memory-history": ({ entities: e, hours: t }) => O([E("Usage over time"), M(k(e, "memory_used_percentage", "swap_used_percentage"), t)], 2),
+	"memory-history": ({ entities: e, hours: t }) => k([D("Usage over time"), N(A(e, "memory_used_percentage", "swap_used_percentage"), t)], 2),
 	mount: ({ entities: e, item: t, percentage: n }) => {
 		let r = t === void 0 ? void 0 : e.items.mount.get(t), i = r?.name ?? "";
-		return O([E(i, "mdi:harddisk"), ...P(r, i, ["space_used"], n)]);
+		return k([D(i, "mdi:harddisk"), ...F(r, i, ["space_used"], n)]);
 	},
 	"disk-activity": ({ entities: e, hours: t }) => {
-		let n = k(e, "disk_read_rate", "disk_write_rate");
-		return O([
-			E("Activity", "mdi:swap-vertical"),
-			...n.map((e) => T(e)),
-			M(n, t),
-			M([...e.items.disk.values()].flatMap((e) => A(e, "read_rate", "write_rate")), t, "Per disk")
+		let n = A(e, "disk_read_rate", "disk_write_rate");
+		return k([
+			D("Activity", "mdi:swap-vertical"),
+			...n.map((e) => E(e)),
+			N(n, t),
+			N([...e.items.disk.values()].flatMap((e) => j(e, "read_rate", "write_rate")), t, "Per disk")
 		], 2);
 	},
 	display: ({ entities: e, item: t }) => {
 		let n = t === void 0 ? void 0 : e.items.display.get(t), r = `Display ${n?.name ?? ""}`;
-		return O([
-			E(r, "mdi:monitor"),
-			...P(n, r, ["power"], [{ type: "toggle" }]),
-			...P(n, r, ["brightness"], [{
+		return k([
+			D(r, "mdi:monitor"),
+			...F(n, r, ["power"], [{ type: "toggle" }]),
+			...F(n, r, ["brightness"], [{
 				type: "numeric-input",
 				style: "slider"
 			}]),
-			...P(n, r, [
+			...F(n, r, [
 				"resolution_x",
 				"resolution_y",
 				"refresh_rate"
@@ -838,15 +837,15 @@ var lr = /* @__PURE__ */ new Set(["select-options", "toggle"]), T = (e, t, n) =>
 	},
 	gpu: ({ entities: e, item: t, hours: n, percentage: r }) => {
 		let i = t === void 0 ? void 0 : e.items.gpu.get(t), a = i?.name ?? "";
-		return O([
-			E(a, "mdi:expansion-card-variant"),
-			...P(i, a, [
+		return k([
+			D(a, "mdi:expansion-card-variant"),
+			...F(i, a, [
 				"usage_percentage",
 				"memory_used_percentage",
 				"encoder_usage_percentage",
 				"decoder_usage_percentage"
 			], r),
-			...P(i, a, [
+			...F(i, a, [
 				"memory_used",
 				"memory_free",
 				"memory_total",
@@ -859,74 +858,76 @@ var lr = /* @__PURE__ */ new Set(["select-options", "toggle"]), T = (e, t, n) =>
 				"fan_speed_percentage",
 				"performance_state"
 			]),
-			M(A(i, "usage_percentage", "encoder_usage_percentage", "decoder_usage_percentage"), n, "Load"),
-			M(A(i, "memory_used_percentage"), n, "Memory"),
-			M(A(i, "power_usage"), n, "Power"),
-			M(A(i, "temperature"), n, "Temperature")
+			N(j(i, "usage_percentage", "encoder_usage_percentage", "decoder_usage_percentage"), n, "Load"),
+			N(j(i, "memory_used_percentage"), n, "Memory"),
+			N(j(i, "power_usage"), n, "Power"),
+			N(j(i, "temperature"), n, "Temperature")
 		], 2);
 	},
 	network: ({ entities: e, hours: t, link: n }) => {
-		let r = k(e, "network_download_rate", "network_upload_rate");
-		return O([
-			E("Network", "mdi:lan", n),
-			...r.map((e) => T(e)),
-			M(r, t)
+		let r = A(e, "network_download_rate", "network_upload_rate");
+		return k([
+			D("Network", "mdi:lan", n),
+			...r.map((e) => E(e)),
+			N(r, t)
 		]);
 	},
 	"network-activity": ({ entities: e, hours: t }) => {
-		let n = k(e, "network_download_rate"), r = k(e, "network_upload_rate");
-		return O([
-			E("Network", "mdi:lan"),
-			...[...n, ...r].map((e) => T(e)),
-			M(n, t, "Download"),
-			M(r, t, "Upload")
+		let n = A(e, "network_download_rate"), r = A(e, "network_upload_rate");
+		return k([
+			D("Network", "mdi:lan"),
+			...[...n, ...r].map((e) => E(e)),
+			N(n, t, "Download"),
+			N(r, t, "Upload")
 		], 2);
 	},
 	interface: ({ entities: e, item: t, hours: n }) => {
 		let r = t === void 0 ? void 0 : e.items.interface.get(t), i = r?.name ?? "";
-		return O([
-			E(i, "mdi:ethernet"),
-			...P(r, i, [
+		return k([
+			D(i, "mdi:ethernet"),
+			...F(r, i, [
 				"download_rate",
 				"upload_rate",
 				"ssid",
 				"signal_strength",
 				"link_rate"
 			]),
-			M(A(r, "download_rate"), n, "Download"),
-			M(A(r, "upload_rate"), n, "Upload")
+			N(j(r, "download_rate"), n, "Download"),
+			N(j(r, "upload_rate"), n, "Upload")
 		], 2);
 	},
-	desktop: ({ entities: e, hours: t }) => O([
-		E("Session", "mdi:account-clock-outline"),
-		...k(e, "locked", "idle_time").map((e) => T(e)),
-		M(k(e, "idle_time"), t)
+	desktop: ({ entities: e, hours: t }) => k([
+		D("Session", "mdi:account-clock-outline"),
+		...A(e, "locked", "idle_time").map((e) => E(e)),
+		N(A(e, "idle_time"), t)
 	], 2),
-	processes: ({ entities: e, hours: t }) => O([
-		E("Processes", "mdi:application-cog-outline"),
-		na(e.single.get("processes_count")),
-		M(k(e, "processes_count"), t)
+	processes: ({ entities: e, hours: t }) => k([
+		D("Processes", "mdi:application-cog-outline"),
+		di(e.single.get("processes_count")),
+		N(A(e, "processes_count"), t)
 	], 2),
-	"power-commands": ({ entities: e }) => O([E("Commands", "mdi:power"), ...k(e, "power_lock", "power_logout", "power_sleep", "power_hibernate", "power_restart", "power_shutdown").map((e) => T(e))]),
-	"saved-commands": ({ entities: e }) => O([E("Saved commands", "mdi:console"), ...[...e.single].flatMap(([e, t]) => e.startsWith("command_") ? [T(t)] : [])]),
-	notifications: ({ entities: e }) => O([
-		E("Notifications", "mdi:bell-outline"),
-		na(e.single.get("notify")),
-		...k(e, "notification").map((e) => ({
-			...T(e),
+	"power-commands": ({ entities: e }) => k([D("Commands", "mdi:power"), ...A(e, "power_lock", "power_logout", "power_sleep", "power_hibernate", "power_restart", "power_shutdown").map((e) => E(e))]),
+	"saved-commands": ({ entities: e }) => k([D("Saved commands", "mdi:console"), ...[...e.single].flatMap(([e, t]) => e.startsWith("command_") ? [E(t)] : [])]),
+	notifications: ({ entities: e }) => k([
+		D("Notifications", "mdi:bell-outline"),
+		di(e.single.get("notify")),
+		...A(e, "notification").map((e) => ({
+			...E(e),
 			state_content: ["event_type", "last_changed"]
 		}))
 	]),
-	power: ({ entities: e }) => O([
-		E("Power", "mdi:lightning-bolt"),
-		...k(e, "power_profile").map((e) => T(e, [{ type: "select-options" }])),
-		...k(e, "keep_awake").map((e) => T(e, [{ type: "toggle" }]))
+	power: ({ entities: e }) => k([
+		D("Power", "mdi:lightning-bolt"),
+		...A(e, "power_profile").map((e) => E(e, [{ type: "select-options" }])),
+		...A(e, "keep_awake").map((e) => E(e, [{ type: "toggle" }]))
 	]),
-	system: ({ entities: e }) => O([E("Device", "mdi:information-outline"), ...k(e, "power_usage", "camera_in_use").map((e) => T(e))])
-}, F = (e) => Object.hasOwn(oa, e), I = (e, t, n) => [...e.items[t].keys()].map((e) => ({
+	system: ({ entities: e }) => k([D("Device", "mdi:information-outline"), ...A(e, "power_usage", "camera_in_use").map((e) => E(e))])
+}, I = (e) => Object.hasOwn(ra, e), 
+// src/pages.ts
+L = (e, t, n) => [...e.items[t].keys()].map((e) => ({
 	sections: [n],
 	item: e
-})), L = (e) => () => e.map((e) => ({ sections: [e] })), R = [
+})), R = (e) => () => e.map((e) => ({ sections: [e] })), z = [
 	{
 		page: "overview",
 		title: "Overview",
@@ -979,7 +980,7 @@ var lr = /* @__PURE__ */ new Set(["select-options", "toggle"]), T = (e, t, n) =>
 		description: "Output and input devices and their volume",
 		icon: "mdi:volume-high",
 		sections: ["audio-outputs", "audio-inputs"],
-		layout: L(["audio-outputs", "audio-inputs"])
+		layout: R(["audio-outputs", "audio-inputs"])
 	},
 	{
 		page: "battery",
@@ -987,7 +988,7 @@ var lr = /* @__PURE__ */ new Set(["select-options", "toggle"]), T = (e, t, n) =>
 		description: "Charge and time remaining, and connected devices' batteries",
 		icon: "mdi:battery",
 		sections: ["battery", "device-batteries"],
-		layout: L(["battery", "device-batteries"])
+		layout: R(["battery", "device-batteries"])
 	},
 	{
 		page: "cpu",
@@ -999,7 +1000,7 @@ var lr = /* @__PURE__ */ new Set(["select-options", "toggle"]), T = (e, t, n) =>
 			"cpu-history",
 			"cpu-cores"
 		],
-		layout: L([
+		layout: R([
 			"cpu",
 			"cpu-history",
 			"cpu-cores"
@@ -1011,7 +1012,7 @@ var lr = /* @__PURE__ */ new Set(["select-options", "toggle"]), T = (e, t, n) =>
 		description: "Whether the session is locked, and how long it's been idle",
 		icon: "mdi:application-outline",
 		sections: ["desktop"],
-		layout: L(["desktop"])
+		layout: R(["desktop"])
 	},
 	{
 		page: "disks",
@@ -1019,7 +1020,7 @@ var lr = /* @__PURE__ */ new Set(["select-options", "toggle"]), T = (e, t, n) =>
 		description: "Space on each mount, and disk activity",
 		icon: "mdi:harddisk",
 		sections: ["mount", "disk-activity"],
-		layout: (e) => [...I(e, "mount", "mount"), { sections: ["disk-activity"] }]
+		layout: (e) => [...L(e, "mount", "mount"), { sections: ["disk-activity"] }]
 	},
 	{
 		page: "displays",
@@ -1027,7 +1028,7 @@ var lr = /* @__PURE__ */ new Set(["select-options", "toggle"]), T = (e, t, n) =>
 		description: "Power, brightness, resolution and refresh rate",
 		icon: "mdi:monitor",
 		sections: ["display"],
-		layout: (e) => I(e, "display", "display")
+		layout: (e) => L(e, "display", "display")
 	},
 	{
 		page: "gpus",
@@ -1035,7 +1036,7 @@ var lr = /* @__PURE__ */ new Set(["select-options", "toggle"]), T = (e, t, n) =>
 		description: "Load, memory, clocks and power",
 		icon: "mdi:expansion-card-variant",
 		sections: ["gpu"],
-		layout: (e) => I(e, "gpu", "gpu")
+		layout: (e) => L(e, "gpu", "gpu")
 	},
 	{
 		page: "media",
@@ -1043,7 +1044,7 @@ var lr = /* @__PURE__ */ new Set(["select-options", "toggle"]), T = (e, t, n) =>
 		description: "What's playing and its controls",
 		icon: "mdi:play-circle-outline",
 		sections: ["now-playing"],
-		layout: L(["now-playing"])
+		layout: R(["now-playing"])
 	},
 	{
 		page: "memory",
@@ -1051,7 +1052,7 @@ var lr = /* @__PURE__ */ new Set(["select-options", "toggle"]), T = (e, t, n) =>
 		description: "Physical memory and swap",
 		icon: "mdi:memory",
 		sections: ["memory", "memory-history"],
-		layout: L(["memory", "memory-history"])
+		layout: R(["memory", "memory-history"])
 	},
 	{
 		page: "networks",
@@ -1059,7 +1060,7 @@ var lr = /* @__PURE__ */ new Set(["select-options", "toggle"]), T = (e, t, n) =>
 		description: "Interfaces and traffic",
 		icon: "mdi:lan",
 		sections: ["network-activity", "interface"],
-		layout: (e) => [{ sections: ["network-activity"] }, ...I(e, "interface", "interface")]
+		layout: (e) => [{ sections: ["network-activity"] }, ...L(e, "interface", "interface")]
 	},
 	{
 		page: "processes",
@@ -1067,7 +1068,7 @@ var lr = /* @__PURE__ */ new Set(["select-options", "toggle"]), T = (e, t, n) =>
 		description: "How many processes are running",
 		icon: "mdi:application-cog-outline",
 		sections: ["processes"],
-		layout: L(["processes"])
+		layout: R(["processes"])
 	},
 	{
 		page: "system",
@@ -1089,19 +1090,21 @@ var lr = /* @__PURE__ */ new Set(["select-options", "toggle"]), T = (e, t, n) =>
 			{ sections: ["notifications"] }
 		]
 	}
-], z = {
+], B = {
 	module: "system",
 	sections: ["system"]
-}, sa = ({ type: e, device_id: t, ...n }) => Object.keys(n).length === 2 && n.module === z.module && n.sections?.length === 1 && n.sections[0] === z.sections[0], ca = (e) => R.find((t) => t.page === e), la = (e) => R.find(({ sections: t }) => t.some((t) => t === e)), ua = (e, t) => {
-	let n = ca(e)?.sections;
+}, ia = ({ type: e, device_id: t, ...n }) => Object.keys(n).length === 2 && n.module === B.module && n.sections?.length === 1 && n.sections[0] === B.sections[0], aa = (e) => z.find((t) => t.page === e), oa = (e, t) => {
+	let n = aa(e)?.sections;
 	return n ? [...t].sort((e, t) => n.indexOf(e) - n.indexOf(t)) : [...t];
-}, da = /* @__PURE__ */ new Map([["commands", ["power-commands", "saved-commands"]]]), eo = (e) => {
-	let t = e.sections ?? (e.section === void 0 ? [] : da.get(e.section) ?? [e.section]);
+}, sa = /* @__PURE__ */ new Map([["commands", ["power-commands", "saved-commands"]]]), ca = (e) => {
+	let t = e.sections ?? (e.section === void 0 ? [] : sa.get(e.section) ?? [e.section]);
 	return {
-		sections: ua(e.module, t.filter(F)),
-		unknown: t.filter((e) => !F(e))
+		sections: oa(e.module, t.filter(I)),
+		unknown: t.filter((e) => !I(e))
 	};
-}, B = (e) => ca(e.module) ?? la(eo(e).sections[0] ?? ""), to = "system_bridge", no = [
+}, V = (e) => aa(e.module) ?? ((e) => z.find(({ sections: t }) => t.some((t) => t === e)))(ca(e).sections[0] ?? ""), 
+// src/registry.ts
+la = "system_bridge", ua = [
 	{
 		kind: "mount",
 		translationPrefix: "space_used",
@@ -1157,17 +1160,17 @@ var lr = /* @__PURE__ */ new Set(["select-options", "toggle"]), T = (e, t, n) =>
 		translationPrefix: "audio_input_",
 		keyPrefix: "audio_input_"
 	}
-], ro = (e) => e.identifiers.find(([e]) => e === to)?.[1], io = (e) => Object.values(e.devices).filter((e) => e !== void 0 && ro(e) !== void 0), V = (e, t) => {
-	if (!si(e.config.version, "2026.10")) return { error: "release" };
-	let n = io(e);
+], da = (e) => e.identifiers.find(([e]) => e === la)?.[1], eo = (e) => Object.values(e.devices).filter((e) => e !== void 0 && da(e) !== void 0), to = (e, t) => {
+	if (!ii(e.config.version, "2026.10")) return { error: "release" };
+	let n = eo(e);
 	if (t) {
 		let e = n.find(({ id: e }) => e === t);
 		return e ? { device: e } : { error: "not_found" };
 	}
 	let [r, ...i] = n;
 	return r ? i.length > 0 ? { error: "several" } : { device: r } : { error: "none" };
-}, ao = (e, t) => {
-	if (t) for (let n of no) {
+}, no = (e, t) => {
+	if (t) for (let n of ua) {
 		if (!t.startsWith(n.translationPrefix) || !e.startsWith(n.keyPrefix)) continue;
 		let r = t.slice(n.translationPrefix.length), i = e.slice(n.keyPrefix.length, r ? -(r.length + 1) : void 0);
 		return {
@@ -1176,13 +1179,13 @@ var lr = /* @__PURE__ */ new Set(["select-options", "toggle"]), T = (e, t, n) =>
 			field: r || t
 		};
 	}
-}, oo = (e) => {
+}, ro = (e) => {
 	let [t, ...n] = e.map((e) => e.split(" "));
 	if (!t || n.length === 0) return;
 	let r = t.findIndex((e, t) => n.some((n) => n[t] !== e));
 	return (r === -1 ? t : t.slice(0, r)).join(" ") || void 0;
-}, so = (e, t, n) => {
-	let r = ro(t) ?? "", i = /* @__PURE__ */ new Map(), a = {
+}, io = (e, t, n) => {
+	let r = da(t) ?? "", i = /* @__PURE__ */ new Map(), a = {
 		audio_input: /* @__PURE__ */ new Map(),
 		audio_output: /* @__PURE__ */ new Map(),
 		battery: /* @__PURE__ */ new Map(),
@@ -1194,10 +1197,10 @@ var lr = /* @__PURE__ */ new Set(["select-options", "toggle"]), T = (e, t, n) =>
 		mount: /* @__PURE__ */ new Map()
 	};
 	for (let o of n) {
-		if (o.platform !== to || o.device_id !== t.id || o.hidden_by !== null || e.states[o.entity_id] === void 0) continue;
-		let n = String(o.unique_id), s = n.slice(r.length + 1), c = ai(o.translation_key, s);
-		if (!n.startsWith(r) || c !== void 0 && !si(e.config.version, c)) continue;
-		let l = ao(s, o.translation_key);
+		if (o.platform !== la || o.device_id !== t.id || o.hidden_by !== null || e.states[o.entity_id] === void 0) continue;
+		let n = String(o.unique_id), s = n.slice(r.length + 1), c = ni(o.translation_key, s);
+		if (!n.startsWith(r) || c !== void 0 && !ii(e.config.version, c)) continue;
+		let l = no(s, o.translation_key);
 		if (!l) {
 			i.set(s || o.entity_id.slice(0, o.entity_id.indexOf(".")), o.entity_id);
 			continue;
@@ -1209,17 +1212,19 @@ var lr = /* @__PURE__ */ new Set(["select-options", "toggle"]), T = (e, t, n) =>
 		};
 		u.fields.set(l.field, o.entity_id), o.original_name && u.labels.set(l.field, o.original_name), a[l.kind].set(l.id, u);
 	}
-	for (let [e, t] of a.gpu) t.name = oo([...t.labels.values()]) ?? `GPU ${e}`;
+	for (let [e, t] of a.gpu) t.name = ro([...t.labels.values()]) ?? `GPU ${e}`;
 	return {
 		device: t,
 		webClientUrl: t.configuration_url ? URL.parse(t.configuration_url)?.origin : void 0,
 		single: i,
 		items: a
 	};
-}, co, lo = (e) => (co?.entities !== e.entities && (co = {
+}, ao, oo = async (e, t) => io(e, t, (ao?.entities !== e.entities && (ao = {
 	entities: e.entities,
 	entries: e.connection.sendMessagePromise({ type: "config/entity_registry/list" })
-}), co.entries), uo = async (e, t) => so(e, t, await lo(e)), H = (e, t, n, r, i, a = 2) => `<rect x="${e}" y="${t}" width="${n}" height="${r}" rx="${a}" fill="currentColor" fill-opacity="${i}"/>`, U = (e, t, n, r, i = 3) => `<rect x="${e}" y="${t}" width="${n}" height="${r}" rx="${i}" stroke="currentColor" stroke-opacity="0.48" stroke-width="2"/>`, W = (e, t, n, r) => `<circle cx="${e}" cy="${t}" r="${n}" fill="currentColor" fill-opacity="${r}"/>`, G = (e, t) => `<path d="${e}" stroke="currentColor" stroke-opacity="${t}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`, K = (e, t) => `<path d="${e}" fill="currentColor" fill-opacity="${t}"/>`, q = (e, t) => Array.from({ length: e }, (e, n) => t(n)).join(""), es = "M8 28 L22 24 L36 30 L50 14 L64 20 L78 10 L86 12", ts = {
+}), await ao.entries)), 
+// src/section-images.ts
+H = (e, t, n, r, i, a = 2) => `<rect x="${e}" y="${t}" width="${n}" height="${r}" rx="${a}" fill="currentColor" fill-opacity="${i}"/>`, U = (e, t, n, r, i = 3) => `<rect x="${e}" y="${t}" width="${n}" height="${r}" rx="${i}" stroke="currentColor" stroke-opacity="0.48" stroke-width="2"/>`, W = (e, t, n, r) => `<circle cx="${e}" cy="${t}" r="${n}" fill="currentColor" fill-opacity="${r}"/>`, G = (e, t) => `<path d="${e}" stroke="currentColor" stroke-opacity="${t}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`, K = (e, t) => `<path d="${e}" fill="currentColor" fill-opacity="${t}"/>`, q = (e, t) => Array.from({ length: e }, (e, n) => t(n)).join(""), so = "M8 28 L22 24 L36 30 L50 14 L64 20 L78 10 L86 12", co = {
 	storage: H(8, 10, 78, 6, .12, 3) + H(8, 10, 52, 6, .4, 3) + H(8, 19, 78, 6, .12, 3) + H(8, 19, 30, 6, .4, 3) + H(8, 28, 78, 6, .12, 3) + H(8, 28, 64, 6, .4, 3),
 	audio: K("M14 17 L20 17 L28 10 L28 34 L20 27 L14 27 Z", .48) + H(36, 17, 50, 4, .12, 2) + H(36, 17, 34, 4, .4, 2) + H(36, 25, 30, 3, .24, 1.5),
 	"now-playing": K("M12 12 L12 32 L28 22 Z", .48) + H(36, 17, 50, 3, .12, 1.5) + H(36, 17, 28, 3, .4, 1.5) + H(36, 25, 30, 3, .24, 1.5),
@@ -1235,7 +1240,7 @@ var lr = /* @__PURE__ */ new Set(["select-options", "toggle"]), T = (e, t, n) =>
 		9
 	][e] ?? 8, 6, .48, 1)),
 	cpu: U(34, 10, 26, 24, 4) + H(41, 17, 12, 10, .48) + q(3, (e) => H(39 + e * 8, 5, 2, 5, .32, 1)) + q(3, (e) => H(39 + e * 8, 34, 2, 5, .32, 1)),
-	"cpu-history": K(`${es} L86 34 L8 34 Z`, .12) + G(es, .72),
+	"cpu-history": K(`${so} L86 34 L8 34 Z`, .12) + G(so, .72),
 	"cpu-cores": q(8, (e) => H(8 + e % 4 * 20, 10 + Math.floor(e / 4) * 14, 18, 10, [
 		.48,
 		.24,
@@ -1282,24 +1287,26 @@ var lr = /* @__PURE__ */ new Set(["select-options", "toggle"]), T = (e, t, n) =>
 	notifications: K("M30 10 H60 A4 4 0 0 1 64 14 V28 A4 4 0 0 1 60 32 H40 L33 37 V32 H30 A4 4 0 0 1 26 28 V14 A4 4 0 0 1 30 10 Z", .24) + H(32, 16, 22, 3, .48, 1.5) + H(32, 23, 14, 3, .32, 1.5) + W(64, 11, 5, .48),
 	power: U(8, 10, 36, 24) + H(13, 26, 26, 4, .48, 2) + U(50, 10, 36, 24) + H(56, 18, 24, 8, .24, 4) + W(76, 22, 3, .48),
 	system: "<circle cx=\"47\" cy=\"22\" r=\"13\" stroke=\"currentColor\" stroke-opacity=\"0.48\" stroke-width=\"2\"/>" + W(47, 15.5, 2, .48) + H(45, 20, 4, 11, .48, 1)
-}, ns = (e, t) => {
-	let n = t ? "white" : "black", r = `<svg width="94" height="44" viewBox="0 0 94 44" fill="none" color="${n}" xmlns="http://www.w3.org/2000/svg"><rect width="94" height="44" rx="8" fill="${t ? "#1C1C1C" : "white"}"/><rect x="0.5" y="0.5" width="93" height="43" rx="7.5" stroke="${n}" stroke-opacity="${t ? .24 : .12}"/>${ts[e]}</svg>`;
+}, lo = (e, t) => {
+	let n = t ? "white" : "black", r = `<svg width="94" height="44" viewBox="0 0 94 44" fill="none" color="${n}" xmlns="http://www.w3.org/2000/svg"><rect width="94" height="44" rx="8" fill="${t ? "#1C1C1C" : "white"}"/><rect x="0.5" y="0.5" width="93" height="43" rx="7.5" stroke="${n}" stroke-opacity="${t ? .24 : .12}"/>${co[e]}</svg>`;
 	return `data:image/svg+xml,${encodeURIComponent(r)}`;
-}, rs = "custom:system-bridge", is = [
+}, 
+// src/types.ts
+uo = "custom:system-bridge", es = [
 	"none",
 	"bar",
 	"trend"
-], as = [
+], ts = [
 	"source",
 	"playback",
 	"volume_buttons",
 	"volume_slider"
-], os = [
+], ns = [
 	"source",
 	"volume_buttons",
 	"volume_slider"
-], ss = ["source", "playback"], cs = ["source", "volume_buttons"];
-// \0@oxc-project+runtime@0.163.0/helpers/esm/decorate.js
+], rs = ["source", "playback"], is = ["source", "volume_buttons"];
+// \0@oxc-project+runtime@0.164.0/helpers/esm/decorate.js
 function J(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
@@ -1307,7 +1314,7 @@ function J(e, t, n, r) {
 	return i > 3 && a && Object.defineProperty(t, n, a), a;
 }
 // src/editor.ts
-var ls = /* @__PURE__ */ new Map([
+var as = /* @__PURE__ */ new Map([
 	["device_id", "Device"],
 	["hours_to_show", "History"],
 	["tile_feature", "Percentage tiles"],
@@ -1325,78 +1332,59 @@ var ls = /* @__PURE__ */ new Map([
 	["audio_options", "Audio"],
 	["audio_features", "Audio tiles"],
 	["show_input_source", "Audio input picker"]
-]), us = /* @__PURE__ */ new Map([
+]), os = /* @__PURE__ */ new Map([
 	["source", "Source"],
 	["playback", "Playback"],
 	["volume_buttons", "Volume buttons"],
 	["volume_slider", "Volume slider"]
-]), ds = (e) => ({ select: {
+]), ss = (e) => ({ select: {
 	multiple: !0,
 	reorder: !0,
 	mode: "dropdown",
 	options: e.map((e) => ({
 		value: e,
-		label: us.get(e) ?? e
+		label: os.get(e) ?? e
 	}))
-} }), ec = /* @__PURE__ */ new Map([
+} }), cs = /* @__PURE__ */ new Map([
 	["none", "None"],
 	["bar", "Bar"],
 	["trend", "Trend"]
-]), tc = /* @__PURE__ */ new Map([
+]), ls = /* @__PURE__ */ new Map([
 	["none", "Only the value"],
 	["bar", "The percentage as a bar"],
 	["trend", "Recent values as a graph"]
-]), nc = /* @__PURE__ */ new Map([
+]), us = /* @__PURE__ */ new Map([
 	["none", () => ""],
 	["bar", (e) => `<rect x="8" y="32" width="78" height="6" rx="3" fill="${e}" fill-opacity="0.24"/><rect x="8" y="32" width="46" height="6" rx="3" fill="${e}" fill-opacity="0.48"/>`],
 	["trend", (e) => `<path d="M8 37 L20 33 L32 36 L46 30 L60 34 L72 29 L86 32" stroke="${e}" stroke-opacity="0.72" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`]
-]), rc = (e, t) => {
-	let n = t ? "#1C1C1C" : "white", r = t ? "white" : "black", i = nc.get(e)?.(r) ?? "", a = `<svg width="94" height="44" viewBox="0 0 94 44" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="94" height="44" rx="8" fill="${n}"/><rect x="0.5" y="0.5" width="93" height="43" rx="7.5" stroke="${r}" stroke-opacity="${t ? .24 : .12}"/><circle cx="17" cy="15" r="7" fill="${r}" fill-opacity="${t ? .24 : .12}"/><rect x="30" y="9" width="30" height="3" rx="1.5" fill="${r}" fill-opacity="${t ? .72 : .48}"/><rect x="30" y="16" width="20" height="3" rx="1.5" fill="${r}" fill-opacity="${t ? .48 : .32}"/>${i}</svg>`;
+]), ds = (e, t) => {
+	let n = t ? "#1C1C1C" : "white", r = t ? "white" : "black", i = us.get(e)?.(r) ?? "", a = `<svg width="94" height="44" viewBox="0 0 94 44" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="94" height="44" rx="8" fill="${n}"/><rect x="0.5" y="0.5" width="93" height="43" rx="7.5" stroke="${r}" stroke-opacity="${t ? .24 : .12}"/><circle cx="17" cy="15" r="7" fill="${r}" fill-opacity="${t ? .24 : .12}"/><rect x="30" y="9" width="30" height="3" rx="1.5" fill="${r}" fill-opacity="${t ? .72 : .48}"/><rect x="30" y="16" width="20" height="3" rx="1.5" fill="${r}" fill-opacity="${t ? .48 : .32}"/>${i}</svg>`;
 	return `data:image/svg+xml,${encodeURIComponent(a)}`;
-}, ic = {
+}, ec = {
 	hours_to_show: 1,
 	tile_feature: "bar",
 	show_icon_and_title: !0,
 	show_top_links: !0,
 	show_input_source: !0,
 	max_columns: 4,
-	media_features: ss,
-	audio_features: cs
-}, Y = R.map(({ page: e }) => e), X = (e, t) => t === void 0 || e !== void 0 && si(e, t), ac = (e) => new Set(Y.filter((t) => !X(e, di.get(t)))), oc = (e, t, n) => {
+	media_features: rs,
+	audio_features: is
+}, Y = z.map(({ page: e }) => e), X = (e, t) => t === void 0 || e !== void 0 && ii(e, t), tc = (e) => new Set(Y.filter((t) => !X(e, ci.get(t)))), nc = (e, t, n) => {
 	let r = e.filter((e) => !n.has(e)), i;
 	for (let e of t) n.has(e) && r.splice(i === void 0 ? 0 : r.indexOf(i) + 1, 0, e), r.includes(e) && (i = e);
 	return r;
-}, sc = (e, t) => ({ select: {
+}, rc = (e, t) => ({ select: {
 	multiple: !0,
 	reorder: e,
 	mode: "dropdown",
-	options: R.filter(({ page: e }) => t.includes(e)).map(({ page: e, title: t }) => ({
+	options: z.filter(({ page: e }) => t.includes(e)).map(({ page: e, title: t }) => ({
 		value: e,
 		label: t
 	}))
-} }), cc = (e) => [{
-	name: "pages_options",
-	type: "expandable",
-	flatten: !0,
-	expanded: !0,
-	schema: [
-		{
-			name: "pages",
-			selector: sc(!0, e)
-		},
-		{
-			name: "icon_and_title_pages",
-			selector: sc(!1, e)
-		},
-		{
-			name: "top_links_pages",
-			selector: sc(!1, e)
-		}
-	]
-}], lc = /* @__PURE__ */ new Map([["cpu", "CPU"], ["gpu", "GPU"]]), uc = (e) => {
-	let [t = "", ...n] = e.split("-").map((e) => lc.get(e) ?? e);
+} }), ic = /* @__PURE__ */ new Map([["cpu", "CPU"], ["gpu", "GPU"]]), ac = (e) => {
+	let [t = "", ...n] = e.split("-").map((e) => ic.get(e) ?? e);
 	return [t.charAt(0).toUpperCase() + t.slice(1), ...n].join(" ");
-}, dc = {
+}, oc = {
 	storage: "Space used on every mount.",
 	audio: "The default audio output, with its output picker and volume.",
 	"now-playing": "The media playing, with source and playback controls.",
@@ -1426,23 +1414,7 @@ var ls = /* @__PURE__ */ new Map([
 	notifications: "The notify entity, and the last notification event, such as clicked or closed.",
 	power: "The power profile, and a switch to keep the device awake.",
 	system: "Device power usage and whether the camera is in use."
-}, el = (e, t) => R.filter(({ page: n }) => n === B(e)?.page || X(t, di.get(n))).flatMap(({ page: e, title: t, description: n, sections: [r] }) => r ? [{
-	value: e,
-	label: t,
-	description: n,
-	image: {
-		src: ns(r, !1),
-		src_dark: ns(r, !0)
-	}
-}] : []), tl = (e, t) => (B(e)?.sections ?? []).filter((n) => Q(e).includes(n) || X(t, li.get(n))).map((e) => ({
-	value: e,
-	label: uc(e),
-	description: dc[e],
-	image: {
-		src: ns(e, !1),
-		src_dark: ns(e, !0)
-	}
-})), nl = (e) => e.currentTarget instanceof HTMLElement ? e.currentTarget.dataset.value : void 0, rl = "M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z", il = "M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z", al = /* @__PURE__ */ new Map([
+}, sc = (e) => e.currentTarget instanceof HTMLElement ? e.currentTarget.dataset.value : void 0, cc = "M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z", lc = "M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z", uc = /* @__PURE__ */ new Map([
 	["device_id", "The System Bridge device to show."],
 	["page", "The web client page this view shows."],
 	["item", "For sections about one thing: its mount point, GPU, display or interface name."],
@@ -1457,7 +1429,7 @@ var ls = /* @__PURE__ */ new Map([
 	["media_features", "Controls on the Media tile, in order. Drag to reorder, remove to hide."],
 	["audio_features", "Controls on the Audio and output tiles, in order. Drag to reorder, remove to hide."],
 	["show_input_source", "Choose the default audio input."]
-]), ol = /* @__PURE__ */ new Set([
+]), dc = /* @__PURE__ */ new Set([
 	"overview-load",
 	"overview-power",
 	"overview-temperatures",
@@ -1470,46 +1442,46 @@ var ls = /* @__PURE__ */ new Map([
 	"interface",
 	"desktop",
 	"processes"
-]), sl = /* @__PURE__ */ new Set([
+]), el = /* @__PURE__ */ new Set([
 	"battery",
 	"device-batteries",
 	"cpu",
 	"memory",
 	"mount",
 	"gpu"
-]), cl = /* @__PURE__ */ new Map([
+]), tl = /* @__PURE__ */ new Map([
 	["mount", "mount"],
 	["gpu", "gpu"],
 	["display", "display"],
 	["interface", "interface"]
-]), ll = [
+]), nl = [
 	"media_features",
 	"audio_features",
 	"show_input_source"
-], ul = /* @__PURE__ */ new Map([
+], rl = /* @__PURE__ */ new Map([
 	["audio", ["audio_features"]],
 	["now-playing", ["media_features"]],
 	["audio-outputs", ["audio_features"]],
 	["audio-inputs", ["show_input_source"]]
-]), dl = /* @__PURE__ */ new Map([
+]), il = /* @__PURE__ */ new Map([
 	["overview", ["media_features", "audio_features"]],
 	["media", ["media_features"]],
 	["audio", ["audio_features", "show_input_source"]]
-]), eu = [{
+]), al = [{
 	name: "media_options",
 	options: ["media_features"]
 }, {
 	name: "audio_options",
 	options: ["audio_features", "show_input_source"]
-}], Z = (e) => "module" in e || "sections" in e || "section" in e, Q = (e) => Z(e) ? eo(e).sections : [], tu = (e) => {
+}], Z = (e) => "module" in e || "sections" in e || "section" in e, Q = (e) => Z(e) ? ca(e).sections : [], ol = (e) => {
 	if (Z(e)) {
-		let t = Q(e).flatMap((e) => ul.get(e) ?? []);
-		return ll.filter((e) => t.includes(e));
+		let t = Q(e).flatMap((e) => rl.get(e) ?? []);
+		return nl.filter((e) => t.includes(e));
 	}
-	return "page" in e ? dl.get(e.page) ?? [] : ll;
-}, nu = (e, t) => [...ul].some(([n, r]) => r.includes(e) && X(t, li.get(n))), ru = (e, t) => {
-	let n = tu(e).filter((e) => nu(e, t));
-	return eu.flatMap(({ name: t, options: r }) => {
+	return "page" in e ? il.get(e.page) ?? [] : nl;
+}, sl = (e, t) => {
+	let n = ol(e).filter((e) => ((e, t) => [...rl].some(([n, r]) => r.includes(e) && X(t, oi.get(n))))(e, t));
+	return al.flatMap(({ name: t, options: r }) => {
 		let i = r.filter((e) => n.includes(e));
 		return i.length > 0 ? [{
 			name: t,
@@ -1518,27 +1490,27 @@ var ls = /* @__PURE__ */ new Map([
 			expanded: Z(e),
 			schema: i.map((e) => ({
 				name: e,
-				selector: iu(e)
+				selector: cl(e)
 			}))
 		}] : [];
 	});
-}, iu = (e) => {
+}, cl = (e) => {
 	switch (e) {
-		case "media_features": return ds(as);
-		case "audio_features": return ds(os);
+		case "media_features": return ss(ts);
+		case "audio_features": return ss(ns);
 		case "show_input_source": return { boolean: {} };
 	}
-}, au = (e, t) => e.length === t.length && e.every((e, n) => e === t[n]), ou = {
+}, ll = (e, t) => e.length === t.length && e.every((e, n) => e === t[n]), ul = {
 	name: "device_id",
 	selector: { device: { integration: "system_bridge" } }
-}, su = (e, t, n) => [
-	ou,
+}, dl = (e, t, n) => [
+	ul,
 	..."page" in e ? [{
 		name: "page",
 		required: !0,
 		selector: { select: {
 			mode: "dropdown",
-			options: R.filter(({ page: t }) => t === e.page || X(n, di.get(t))).map(({ page: e, title: t }) => ({
+			options: z.filter(({ page: t }) => t === e.page || X(n, ci.get(t))).map(({ page: e, title: t }) => ({
 				value: e,
 				label: t
 			}))
@@ -1566,7 +1538,7 @@ var ls = /* @__PURE__ */ new Map([
 			slider_ticks: !0
 		} }
 	}],
-	...Z(e) ? [...Q(e).some((e) => cl.has(e)) ? [{
+	...Z(e) ? [...Q(e).some((e) => tl.has(e)) ? [{
 		name: "item",
 		required: !0,
 		selector: { select: {
@@ -1575,7 +1547,7 @@ var ls = /* @__PURE__ */ new Map([
 			options: t
 		} }
 	}] : []] : [],
-	...!Z(e) || Q(e).some((e) => ol.has(e)) ? [{
+	...!Z(e) || Q(e).some((e) => dc.has(e)) ? [{
 		name: "hours_to_show",
 		selector: { number: {
 			min: 1,
@@ -1585,41 +1557,41 @@ var ls = /* @__PURE__ */ new Map([
 			unit_of_measurement: "h"
 		} }
 	}] : [],
-	...!Z(e) || Q(e).some((e) => sl.has(e)) ? [{
+	...!Z(e) || Q(e).some((e) => el.has(e)) ? [{
 		name: "tile_feature",
 		selector: { select: {
 			mode: "box",
 			box_max_columns: 3,
-			options: is.map((e) => ({
+			options: es.map((e) => ({
 				value: e,
-				label: ec.get(e) ?? e,
-				description: tc.get(e),
+				label: cs.get(e) ?? e,
+				description: ls.get(e),
 				image: {
-					src: rc(e, !1),
-					src_dark: rc(e, !0)
+					src: ds(e, !1),
+					src_dark: ds(e, !0)
 				}
 			}))
 		} }
 	}] : [],
-	...ru(e, n)
-], cu = (e) => !("page" in e) && !Z(e), $ = class extends w {
+	...sl(e, n)
+], eu = (e) => !("page" in e) && !Z(e), $ = class extends T {
 	constructor(...e) {
 		super(...e), this._pickingModule = !1, this._changeModule = () => {
 			this._pickingModule = !0;
 		}, this._moduleClicked = (e) => {
-			let t = nl(e);
+			let t = sc(e);
 			t !== void 0 && (this._pickingModule = !1, this._changeConfig({ module: t }));
 		}, this._sectionClicked = (e) => {
-			let t = nl(e);
-			if (!this._config || !Z(this._config) || t === void 0 || !F(t)) return;
+			let t = sc(e);
+			if (!this._config || !Z(this._config) || t === void 0 || !I(t)) return;
 			let n = Q(this._config);
 			this._changeConfig({ sections: n.includes(t) ? n.filter((e) => e !== t) : [...n, t] });
-		}, this._computeLabel = (e) => ls.get(e.name) ?? e.name, this._computeHelper = (e) => al.get(e.name), this._generalChanged = (e) => {
+		}, this._computeLabel = (e) => as.get(e.name) ?? e.name, this._computeHelper = (e) => uc.get(e.name), this._generalChanged = (e) => {
 			e.stopPropagation(), this._changeConfig(e.detail.value);
 		};
 	}
 	setConfig(e) {
-		!this._config && Z(e) && sa(e) && (this._pickingModule = !0), this._config = e;
+		!this._config && Z(e) && ia(e) && (this._pickingModule = !0), this._config = e;
 	}
 	willUpdate() {
 		let e = this.hass, t = this._config;
@@ -1627,14 +1599,14 @@ var ls = /* @__PURE__ */ new Map([
 		let n = t.device_id ?? "";
 		if (this._entitiesFor === n) return;
 		this._entitiesFor = n;
-		let r = V(e, t.device_id);
-		"device" in r ? uo(e, r.device).then((e) => {
+		let r = to(e, t.device_id);
+		"device" in r ? oo(e, r.device).then((e) => {
 			this._entitiesFor === n && (this._entities = e);
 		}) : this._entities = void 0;
 	}
 	_itemOptions(e) {
 		if (!Z(e)) return [];
-		let t = Q(e).map((e) => cl.get(e)).find((e) => e !== void 0), n = t ? [...this._entities?.items[t] ?? []].map(([e, t]) => ({
+		let t = Q(e).map((e) => tl.get(e)).find((e) => e !== void 0), n = t ? [...this._entities?.items[t] ?? []].map(([e, t]) => ({
 			value: e,
 			label: t.name
 		})) : [];
@@ -1644,63 +1616,98 @@ var ls = /* @__PURE__ */ new Map([
 		}), n;
 	}
 	render() {
-		if (!this._config) return x;
+		if (!this._config) return S;
 		let e = this._config, t = this.hass?.config.version;
 		if (Z(e)) {
-			let n = B(e);
-			return this._pickingModule || !n ? y`
+			let n = V(e);
+			return this._pickingModule || !n ? b`
             <ha-form
               .hass=${this.hass}
               .data=${{ device_id: e.device_id }}
-              .schema=${[ou]}
+              .schema=${[ul]}
               .computeLabel=${this._computeLabel}
               .computeHelper=${this._computeHelper}
               @value-changed=${this._generalChanged}
             ></ha-form>
-            ${this._renderBoxes(el(e, t), (e) => e === n?.page, this._moduleClicked)}
-          ` : y`
+            ${this._renderBoxes(((e, t) => z.filter(({ page: n }) => n === V(e)?.page || X(t, ci.get(n))).flatMap(({ page: e, title: t, description: n, sections: [r] }) => r ? [{
+				value: e,
+				label: t,
+				description: n,
+				image: {
+					src: lo(r, !1),
+					src_dark: lo(r, !0)
+				}
+			}] : []))(e, t), (e) => e === n?.page, this._moduleClicked)}
+          ` : b`
             <div class="back-title">
               <ha-icon-button
                 .label=${"Change module"}
-                .path=${document.dir === "rtl" ? il : rl}
+                .path=${document.dir === "rtl" ? lc : cc}
                 @click=${this._changeModule}
               ></ha-icon-button>
               <span>${n.title}</span>
             </div>
-            ${this._renderBoxes(tl(e, t), (t) => Q(e).some((e) => e === t), this._sectionClicked, !0)}
+            ${this._renderBoxes(((e, t) => (V(e)?.sections ?? []).filter((n) => Q(e).includes(n) || X(t, oi.get(n))).map((e) => ({
+				value: e,
+				label: ac(e),
+				description: oc[e],
+				image: {
+					src: lo(e, !1),
+					src_dark: lo(e, !0)
+				}
+			})))(e, t), (t) => Q(e).some((e) => e === t), this._sectionClicked, !0)}
             <ha-form
               .hass=${this.hass}
               .data=${{
-				...ic,
+				...ec,
 				...e
 			}}
-              .schema=${su(e, this._itemOptions(e), t)}
+              .schema=${dl(e, this._itemOptions(e), t)}
               .computeLabel=${this._computeLabel}
               .computeHelper=${this._computeHelper}
               @value-changed=${this._generalChanged}
             ></ha-form>
           `;
 		}
-		let n = ac(t), r = (e) => e.filter((e) => !n.has(e)), i = cu(e) ? y`<ha-form
+		let n = tc(t), r = (e) => e.filter((e) => !n.has(e)), i = eu(e) ? b`<ha-form
           .hass=${this.hass}
           .data=${{
 			pages: r(e.pages ?? Y),
 			icon_and_title_pages: r(e.icon_and_title_pages ?? Y),
 			top_links_pages: r(e.top_links_pages ?? Y)
 		}}
-          .schema=${cc(r(Y))}
+          .schema=${((e) => [{
+			name: "pages_options",
+			type: "expandable",
+			flatten: !0,
+			expanded: !0,
+			schema: [
+				{
+					name: "pages",
+					selector: rc(!0, e)
+				},
+				{
+					name: "icon_and_title_pages",
+					selector: rc(!1, e)
+				},
+				{
+					name: "top_links_pages",
+					selector: rc(!1, e)
+				}
+			]
+		}])(r(Y))}
           .computeLabel=${this._computeLabel}
           .computeHelper=${this._computeHelper}
           @value-changed=${this._generalChanged}
-        ></ha-form>` : x;
-		return y`
+        ></ha-form>` : S;
+		return b`
       <ha-form
         .hass=${this.hass}
         .data=${{
-			...ic,
+			...ec,
 			...e
 		}}
-        .schema=${su(e, this._itemOptions(e), t)}
+        .schema=${dl(e, this._itemOptions(e), t)}
         .computeLabel=${this._computeLabel}
         .computeHelper=${this._computeHelper}
         @value-changed=${this._generalChanged}
@@ -1710,9 +1717,9 @@ var ls = /* @__PURE__ */ new Map([
 	}
 	_renderBoxes(e, t, n, r = !1) {
 		let i = this.hass?.themes?.darkMode ?? !1;
-		return y`<div class="boxes">${e.map((e) => {
+		return b`<div class="boxes">${e.map((e) => {
 			let a = t(e.value);
-			return y`
+			return b`
         <button
           type="button"
           class="option ${a ? "selected" : ""}"
@@ -1721,10 +1728,10 @@ var ls = /* @__PURE__ */ new Map([
           @click=${n}
         >
           <div class="content">
-            ${r ? y`<ha-checkbox
+            ${r ? b`<ha-checkbox
                     .checked=${a}
                     tabindex="-1"
-                  ></ha-checkbox>` : x}
+                  ></ha-checkbox>` : S}
             <div class="text">
               <span class="label">${e.label}</span>
               <span class="description">${e.description}</span>
@@ -1741,22 +1748,22 @@ var ls = /* @__PURE__ */ new Map([
 			...this._config,
 			...e
 		};
-		if (t.hours_to_show === 1 && delete t.hours_to_show, t.tile_feature === "bar" && delete t.tile_feature, "show_icon_and_title" in t && t.show_icon_and_title && delete t.show_icon_and_title, "show_top_links" in t && t.show_top_links && delete t.show_top_links, "max_columns" in t && t.max_columns === 4 && delete t.max_columns, t.media_features && au(t.media_features, ss) && delete t.media_features, t.audio_features && au(t.audio_features, cs) && delete t.audio_features, t.show_input_source && delete t.show_input_source, Z(t) && Z(this._config)) {
-			let e = B(this._config)?.page;
-			t.module ??= e, t.sections ??= [...Q(this._config)], t.module === e ? t.sections = ua(t.module, t.sections.filter(F)) : (t.sections = [], delete t.item), delete t.section, Q(t).some((e) => cl.has(e)) || delete t.item;
+		if (t.hours_to_show === 1 && delete t.hours_to_show, t.tile_feature === "bar" && delete t.tile_feature, "show_icon_and_title" in t && t.show_icon_and_title && delete t.show_icon_and_title, "show_top_links" in t && t.show_top_links && delete t.show_top_links, "max_columns" in t && t.max_columns === 4 && delete t.max_columns, t.media_features && ll(t.media_features, rs) && delete t.media_features, t.audio_features && ll(t.audio_features, is) && delete t.audio_features, t.show_input_source && delete t.show_input_source, Z(t) && Z(this._config)) {
+			let e = V(this._config)?.page;
+			t.module ??= e, t.sections ??= [...Q(this._config)], t.module === e ? t.sections = oa(t.module, t.sections.filter(I)) : (t.sections = [], delete t.item), delete t.section, Q(t).some((e) => tl.has(e)) || delete t.item;
 		}
-		if (cu(t)) {
-			let e = cu(this._config) ? this._config : void 0, n = ac(this.hass?.config.version);
+		if (eu(t)) {
+			let e = eu(this._config) ? this._config : void 0, n = tc(this.hass?.config.version);
 			for (let r of [
 				"pages",
 				"icon_and_title_pages",
 				"top_links_pages"
 			]) {
 				let i = t[r];
-				i && (t[r] = oc(i, e?.[r] ?? Y, n));
+				i && (t[r] = nc(i, e?.[r] ?? Y, n));
 			}
-			t.pages && au(t.pages, Y) && delete t.pages;
-			let r = (e) => e && au([...e].sort(), [...Y].sort());
+			t.pages && ll(t.pages, Y) && delete t.pages;
+			let r = (e) => e && ll([...e].sort(), [...Y].sort());
 			r(t.icon_and_title_pages) && delete t.icon_and_title_pages, r(t.top_links_pages) && delete t.top_links_pages;
 		}
 		this._emit(t);
@@ -1869,73 +1876,73 @@ var ls = /* @__PURE__ */ new Map([
   `;
 	}
 };
-J([sr({ attribute: !1 })], $.prototype, "hass", void 0), J([cr()], $.prototype, "_config", void 0), J([cr()], $.prototype, "_entities", void 0), J([cr()], $.prototype, "_pickingModule", void 0), $ = J([ir("system-bridge-strategy-editor")], $);
+J([ar({ attribute: !1 })], $.prototype, "hass", void 0), J([or()], $.prototype, "_config", void 0), J([or()], $.prototype, "_entities", void 0), J([or()], $.prototype, "_pickingModule", void 0), $ = J([nr("system-bridge-strategy-editor")], $);
 // src/section-strategy.ts
-var lu = ["entities", "devices"], uu = {
+var tu = ["entities", "devices"], nu = {
 	release: "The System Bridge dashboard needs Home Assistant 2026.10 or later.",
 	none: "No System Bridge devices found. Add the System Bridge integration first.",
 	several: "There are several System Bridge devices. Choose one in the settings.",
 	not_found: "The System Bridge device was not found. Choose another in the settings."
-}, du = (e) => uu[e.error], ed = (e, { sections: t, item: n, link: r }, i) => {
+}, ru = (e) => nu[e.error], iu = (e, { sections: t, item: n, link: r }, i) => {
 	let a = {
 		entities: e,
 		item: n,
 		link: r,
 		hours: i.hours_to_show ?? 1,
-		percentage: ur(i.tile_feature ?? "bar"),
-		mediaFeatures: i.media_features ?? ss,
-		audioFeatures: i.audio_features ?? cs,
+		percentage: cr(i.tile_feature ?? "bar"),
+		mediaFeatures: i.media_features ?? rs,
+		audioFeatures: i.audio_features ?? is,
 		inputSource: i.show_input_source ?? !0
 	};
-	return ta(t.map((e) => oa[e](a)));
-}, td = (e) => ({
+	return ui(t.map((e) => ra[e](a)));
+}, au = (e) => ({
 	type: "grid",
 	cards: [{
 		type: "markdown",
 		content: e
 	}]
-}), nd = class extends f {
+}), ou = class extends f {
 	static {
-		this.registryDependencies = lu;
+		this.registryDependencies = tu;
 	}
 	static async generate(e, t) {
-		let { sections: n, unknown: r } = eo(e);
-		if (r.length > 0) return td(`Unknown System Bridge section ${r.map((e) => `"${e}"`).join(", ")}.`);
-		if (n.length === 0) return td("Choose a System Bridge section in the settings.");
-		let i = V(t, e.device_id);
-		return "error" in i ? td(du(i)) : ed(await uo(t, i.device), {
+		let { sections: n, unknown: r } = ca(e);
+		if (r.length > 0) return au(`Unknown System Bridge section ${r.map((e) => `"${e}"`).join(", ")}.`);
+		if (n.length === 0) return au("Choose a System Bridge section in the settings.");
+		let i = to(t, e.device_id);
+		return "error" in i ? au(ru(i)) : iu(await oo(t, i.device), {
 			sections: n,
 			item: e.item,
 			link: e.link
-		}, e) ?? td("No System Bridge entities for this section.");
+		}, e) ?? au("No System Bridge entities for this section.");
 	}
 	static getConfigElement() {
 		return document.createElement("system-bridge-strategy-editor");
 	}
 	static getStubConfig(e) {
-		if (!si(e.config.version, "2026.10")) return;
+		if (!ii(e.config.version, "2026.10")) return;
 		let t = /* @__PURE__ */ new Map();
 		for (let n of Object.values(e.entities)) n?.device_id && t.set(n.device_id, (t.get(n.device_id) ?? 0) + 1);
-		let [n] = io(e).sort((e, n) => (t.get(n.id) ?? 0) - (t.get(e.id) ?? 0));
+		let [n] = eo(e).sort((e, n) => (t.get(n.id) ?? 0) - (t.get(e.id) ?? 0));
 		return n ? {
-			type: rs,
+			type: uo,
 			device_id: n.id,
-			module: z.module,
-			sections: [...z.sections]
+			module: B.module,
+			sections: [...B.sections]
 		} : void 0;
 	}
 };
-nd = J([ir("ll-strategy-section-system-bridge")], nd);
+ou = J([nr("ll-strategy-section-system-bridge")], ou);
 // src/view-strategy.ts
-var rd = (e, t, n, r = /* @__PURE__ */ new Set()) => e.layout(t).flatMap((e) => {
-	let r = ed(t, e, n);
+var su = (e, t, n, r = /* @__PURE__ */ new Set()) => e.layout(t).flatMap((e) => {
+	let r = iu(t, e, n);
 	return r ? [{
 		ref: e,
 		columnSpan: r.column_span
 	}] : [];
 }).map(({ ref: { link: i, sections: a, item: o }, columnSpan: s }) => {
 	let c = {
-		type: rs,
+		type: uo,
 		device_id: t.device.id,
 		module: e.page,
 		sections: a
@@ -1944,21 +1951,30 @@ var rd = (e, t, n, r = /* @__PURE__ */ new Set()) => e.layout(t).flatMap((e) => 
 		strategy: c,
 		column_span: s
 	} : { strategy: c };
-}), id = (e, t, n, r) => ({
+}), cu = (e, t, n, r) => ({
 	type: "sections",
 	title: e.title,
 	path: e.page,
 	icon: e.icon,
 	show_icon_and_title: n.show_icon_and_title ?? !0,
 	max_columns: n.max_columns ?? 4,
-	badges: [...n.show_top_links === !1 ? [] : ei(t, e.page, e.title), ...e.diagnostics ? ni(t) : []],
-	sections: rd(e, t, n, r)
-}), ad = class extends f {
+	badges: [...n.show_top_links === !1 ? [] : ur(t, e.page, e.title), ...e.diagnostics ? ((e) => dr.flatMap(([t, n]) => {
+		let r = e.single.get(t);
+		return r ? [{
+			type: "entity",
+			entity: r,
+			name: n,
+			show_name: !0,
+			show_state: !0
+		}] : [];
+	}))(t) : []],
+	sections: su(e, t, n, r)
+}), lu = class extends f {
 	static {
-		this.registryDependencies = lu;
+		this.registryDependencies = tu;
 	}
 	static async generate(e, t) {
-		let n = R.find(({ page: t }) => t === e.page);
+		let n = z.find(({ page: t }) => t === e.page);
 		if (!n) return {
 			title: "System Bridge",
 			cards: [{
@@ -1966,36 +1982,36 @@ var rd = (e, t, n, r = /* @__PURE__ */ new Set()) => e.layout(t).flatMap((e) => 
 				content: `Unknown System Bridge page "${e.page}".`
 			}]
 		};
-		let r = V(t, e.device_id);
+		let r = to(t, e.device_id);
 		return "error" in r ? {
 			title: n.title,
 			cards: [{
 				type: "markdown",
-				content: du(r)
+				content: ru(r)
 			}]
-		} : id(n, await uo(t, r.device), e);
+		} : cu(n, await oo(t, r.device), e);
 	}
 	static getConfigElement() {
 		return document.createElement("system-bridge-strategy-editor");
 	}
 };
-ad = J([ir("ll-strategy-view-system-bridge")], ad);
+lu = J([nr("ll-strategy-view-system-bridge")], lu);
 // src/dashboard-strategy.ts
-var od = class extends f {
+var uu = class extends f {
 	static {
-		this.registryDependencies = lu;
+		this.registryDependencies = tu;
 	}
 	static async generate(e, t) {
-		let n = V(t, e.device_id);
+		let n = to(t, e.device_id);
 		if ("error" in n) return { views: [{
 			title: "System Bridge",
 			cards: [{
 				type: "markdown",
-				content: du(n)
+				content: ru(n)
 			}]
 		}] };
-		let r = await uo(t, n.device), i = (e.pages ?? R.map(({ page: e }) => e)).flatMap((e) => R.filter(({ page: t }) => t === e)).filter((t) => rd(t, r, e).length > 0), a = new Set(i.map(({ page: e }) => e));
-		return { views: i.map((t) => id(t, r, {
+		let r = await oo(t, n.device), i = (e.pages ?? z.map(({ page: e }) => e)).flatMap((e) => z.filter(({ page: t }) => t === e)).filter((t) => su(t, r, e).length > 0), a = new Set(i.map(({ page: e }) => e));
+		return { views: i.map((t) => cu(t, r, {
 			...e,
 			show_icon_and_title: e.icon_and_title_pages?.includes(t.page) ?? !0,
 			show_top_links: e.top_links_pages?.includes(t.page) ?? !0
@@ -2011,8 +2027,8 @@ var od = class extends f {
 		return document.createElement("system-bridge-strategy-editor");
 	}
 };
-od = J([ir("ll-strategy-dashboard-system-bridge")], od);
-var sd = [{
+uu = J([nr("ll-strategy-dashboard-system-bridge")], uu);
+var du = [{
 	strategyType: "dashboard",
 	description: "Your computer's System Bridge data, laid out like the web client."
 }, {
@@ -2020,7 +2036,7 @@ var sd = [{
 	description: "One part of a System Bridge page, such as a GPU or a disk."
 }];
 window.customStrategies ??= [];
-for (let { strategyType: e, description: t } of sd) window.customStrategies.some((t) => t.type === "system-bridge" && t.strategyType === e) || window.customStrategies.push({
+for (let { strategyType: e, description: t } of du) window.customStrategies.some((t) => t.type === "system-bridge" && t.strategyType === e) || window.customStrategies.push({
 	type: "system-bridge",
 	name: "System Bridge",
 	description: t,
