@@ -658,6 +658,7 @@ var or = /* @__PURE__ */ new Set(["select-options", "toggle"]), D = (e, t, n) =>
 	["keep_awake", "2026.12"],
 	["power_profile", "2026.12"],
 	["notification", "2026.12"],
+	["power", "2027.2"],
 	[dr, "2026.12"],
 	["services_busy", "2027.1"],
 	["service_health", "2027.1"]
@@ -677,7 +678,7 @@ var or = /* @__PURE__ */ new Set(["select-options", "toggle"]), D = (e, t, n) =>
 	j("power-commands", "power_lock", "power_logout", "power_sleep", "power_hibernate", "power_restart", "power_shutdown"),
 	j("saved-commands", dr),
 	j("notifications", "notification"),
-	j("power", "power_profile", "keep_awake"),
+	j("power", "power_profile", "keep_awake", "power"),
 	j("services", "services_busy", "service_health")
 ]), M = (e, ...t) => [e, ni(t.map((e) => ri.get(e)))], ii = new Map([
 	M("audio", "audio-outputs", "audio-inputs"),
@@ -929,7 +930,12 @@ ai = 20, oi = [
 	power: ({ entities: e }) => N([
 		O("Power", "mdi:lightning-bolt"),
 		...P(e, "power_profile").map((e) => D(e, [{ type: "select-options" }])),
-		...P(e, "keep_awake").map((e) => D(e, [{ type: "toggle" }]))
+		...P(e, "keep_awake").map((e) => D(e, [{ type: "toggle" }])),
+		...P(e, "power").map((e) => ({
+			...D(e),
+			state_content: ["event_type", "state"],
+			grid_options: { columns: "full" }
+		}))
 	]),
 	services: ({ entities: e }) => {
 		let t = P(e, "services_busy"), n = [...e.items.service.values()].sort((e, t) => e.name.localeCompare(t.name)).flatMap((e) => F(e, "health"));
@@ -1470,7 +1476,7 @@ var ss = /* @__PURE__ */ new Map([
 	"power-commands": "Buttons to lock, log out, sleep, hibernate, restart or shut down.",
 	"saved-commands": "A button for each saved command.",
 	notifications: "The notify entity, and the last notification event, such as clicked or closed.",
-	power: "The power profile, and a switch to keep the device awake.",
+	power: "The power profile, a switch to keep the device awake, and the last power event, such as sleeping or resumed.",
 	services: "Whether anything is busy, what needs attention, and the health of each service, timer and check.",
 	system: "Device power usage and whether the camera is in use."
 }, lc = (e) => e.currentTarget instanceof HTMLElement ? e.currentTarget.dataset.value : void 0, uc = "M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z", dc = "M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z", el = /* @__PURE__ */ new Map([
